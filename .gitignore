@@ -1,0 +1,13 @@
+# Local user data and secrets: never commit
+/data/
+/user-data/
+.env
+.env.*
+!.env.example
+
+# Logs and system files
+*.log
+.DS_Store
+Thumbs.db
+
+# Add language-specific entries once the stack is chosen

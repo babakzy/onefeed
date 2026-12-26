@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://onefeed.local/schemas/item.schema.json",
+  "title": "Feed item",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "sourceUrl",
+    "sourceName",
+    "sourceFaviconUrl",
+    "sourceBrandColor",
+    "action",
+    "people",
+    "company",
+    "sentence",
+    "content"
+  ],
+  "properties": {
+    "id": { "type": "string" },
+    "sourceUrl": { "type": "string", "format": "uri" },
+    "sourceName": { "type": "string", "minLength": 1 },
+    "sourceFaviconUrl": { "type": "string", "format": "uri" },
+    "sourceBrandColor": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "action": {
+      "type": "string",
+      "minLength": 1
+    },
+    "people": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/person" }
+    },
+    "company": {
+      "oneOf": [{ "$ref": "#/$defs/company" }, { "type": "null" }]
+    },
+    "sentence": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/sentencePart" }
+    },
+    "content": {
+      "oneOf": [{ "type": "string" }, { "type": "null" }]
+    },
+    "publishedAt": {
+      "oneOf": [
+        { "type": "string", "format": "date-time" },
+        { "type": "null" }
+      ]
+    }
+  },
+  "$defs": {
+    "person": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "avatarUrl": {
+          "oneOf": [{ "type": "string", "format": "uri" }, { "type": "null" }]
+        },
+        "url": {
+          "oneOf": [{ "type": "string", "format": "uri" }, { "type": "null" }]
+        }
+      }
+    },
+    "company": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "logoUrl": {
+          "oneOf": [{ "type": "string", "format": "uri" }, { "type": "null" }]
+        },
+        "url": {
+          "oneOf": [{ "type": "string", "format": "uri" }, { "type": "null" }]
+        }
+      }
+    },
+    "sentencePart": {
+      "oneOf": [
+        { "$ref": "#/$defs/textPart" },
+        { "$ref": "#/$defs/personPart" },
+        { "$ref": "#/$defs/companyPart" }
+      ]
+    },
+    "textPart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "value"],
+      "properties": {
+        "type": { "const": "text" },
+        "value": { "type": "string", "minLength": 1 }
+      }
+    },
+    "personPart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "index"],
+      "properties": {
+        "type": { "const": "person" },
+        "index": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "companyPart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "company" }
+      }
+    }
+  }
+}

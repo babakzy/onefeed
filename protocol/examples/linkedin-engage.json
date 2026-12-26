@@ -1,0 +1,22 @@
+{
+  "id": "itm_02",
+  "sourceUrl": "https://www.linkedin.com/posts/daniel-reyes-onboarding",
+  "sourceName": "LinkedIn",
+  "sourceFaviconUrl": "https://www.linkedin.com/favicon.ico",
+  "sourceBrandColor": "#0A66C2",
+  "action": "Engage",
+  "people": [
+    {
+      "name": "Daniel Reyes",
+      "avatarUrl": "https://example.com/avatars/daniel-reyes.png",
+      "url": "https://www.linkedin.com/in/daniel-reyes"
+    }
+  ],
+  "company": null,
+  "sentence": [
+    { "type": "person", "index": 0 },
+    { "type": "text", "value": " asked for feedback on his onboarding flow" }
+  ],
+  "content": "We're shipping a new onboarding this month and I'd love notes on where people get stuck.",
+  "publishedAt": "2026-12-25T14:02:00Z"
+}

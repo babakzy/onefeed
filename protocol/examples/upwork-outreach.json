@@ -1,0 +1,20 @@
+{
+  "id": "itm_01",
+  "sourceUrl": "https://www.upwork.com/jobs/~01brightwave",
+  "sourceName": "Upwork",
+  "sourceFaviconUrl": "https://www.upwork.com/favicon.ico",
+  "sourceBrandColor": "#14A800",
+  "action": "Outreach",
+  "people": [],
+  "company": {
+    "name": "Brightwave",
+    "logoUrl": "https://example.com/logos/brightwave.png",
+    "url": "https://brightwave.example"
+  },
+  "sentence": [
+    { "type": "company" },
+    { "type": "text", "value": " needs a product designer for a dashboard design" }
+  ],
+  "content": null,
+  "publishedAt": "2026-12-24T08:10:00Z"
+}

@@ -1,0 +1,7 @@
+# UI
+
+The local feed: scroll, like, dislike, open, and act.
+
+**Status:** not started.
+
+The feed must render from [`protocol/examples/feed.json`](../protocol/examples/feed.json) using the rules in [docs/feed.md](../docs/feed.md). It talks only to core, and it can run on sample JSON with no core.

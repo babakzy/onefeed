@@ -1,0 +1,28 @@
+{
+  "id": "itm_04",
+  "sourceUrl": "https://www.linkedin.com/posts/brightwave-hiring-note",
+  "sourceName": "LinkedIn",
+  "sourceFaviconUrl": "https://www.linkedin.com/favicon.ico",
+  "sourceBrandColor": "#0A66C2",
+  "action": "Read",
+  "people": [
+    {
+      "name": "Daniel Reyes",
+      "avatarUrl": "https://example.com/avatars/daniel-reyes.png",
+      "url": "https://www.linkedin.com/in/daniel-reyes"
+    }
+  ],
+  "company": {
+    "name": "Brightwave",
+    "logoUrl": "https://example.com/logos/brightwave.png",
+    "url": "https://brightwave.example"
+  },
+  "sentence": [
+    { "type": "company" },
+    { "type": "text", "value": "'s " },
+    { "type": "person", "index": 0 },
+    { "type": "text", "value": " shared a hiring note" }
+  ],
+  "content": null,
+  "publishedAt": "2026-12-26T11:40:00Z"
+}
