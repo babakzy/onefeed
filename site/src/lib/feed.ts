@@ -1,4 +1,5 @@
 import items from '../../../protocol/examples/feed.json'
+import { assetUrl } from './assets'
 
 export type SentencePart =
   | { type: 'text'; value: string }
@@ -50,7 +51,24 @@ export type DemoItem = InterfaceItem & {
   mediaLabel?: string
 }
 
-export const sampleItems = items as DemoItem[]
+function withAssetUrls(item: DemoItem): DemoItem {
+  return {
+    ...item,
+    sourceFaviconUrl: assetUrl(item.sourceFaviconUrl),
+    people: item.people.map((person) => ({
+      ...person,
+      avatarUrl: person.avatarUrl ? assetUrl(person.avatarUrl) : null,
+    })),
+    company: item.company
+      ? {
+          ...item.company,
+          logoUrl: item.company.logoUrl ? assetUrl(item.company.logoUrl) : null,
+        }
+      : null,
+  }
+}
+
+export const sampleItems = (items as DemoItem[]).map(withAssetUrls)
 
 export function personAt(item: InterfaceItem, index: number): Person | null {
   if (!Array.isArray(item.people) || !Number.isInteger(index)) return null
