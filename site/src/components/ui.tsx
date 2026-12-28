@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import { useState, type ButtonHTMLAttributes, type ReactNode } from 'react'
 
 export function cx(...parts: Array<string | false | null | undefined>) {
   return parts.filter(Boolean).join(' ')
@@ -34,6 +34,7 @@ export function Avatar({
   shape?: 'circle' | 'square'
 }) {
   const radius = shape === 'circle' ? '999px' : '8px'
+  const image = useImageFailed(src)
   const initials = name
     .split(/\s+/)
     .filter(Boolean)
@@ -41,13 +42,15 @@ export function Avatar({
     .map((part) => part[0]?.toUpperCase() ?? '')
     .join('')
 
-  if (src) {
+  if (src && !image.failed) {
     return (
       <img
+        ref={image.checkLoaded}
         src={src}
         alt=""
         width={size}
         height={size}
+        onError={image.markFailed}
         className="inline-block shrink-0 bg-wash object-cover align-middle"
         style={{ width: size, height: size, borderRadius: radius, verticalAlign: 'middle' }}
       />
@@ -74,17 +77,21 @@ export function CompanyMark({
   name: string
   size?: number
 }) {
-  if (src) {
+  const image = useImageFailed(src)
+
+  if (src && !image.failed) {
     return (
       <span
         className="inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[6px] bg-white align-middle ring-1 ring-line"
         style={{ width: size, height: size, verticalAlign: 'middle' }}
       >
         <img
+          ref={image.checkLoaded}
           src={src}
           alt=""
           width={size}
           height={size}
+          onError={image.markFailed}
           className="h-full w-full object-contain"
         />
       </span>
@@ -100,6 +107,20 @@ export function CompanyMark({
       {name.slice(0, 1)}
     </span>
   )
+}
+
+// An image can fail before React hydrates, and then onError never runs.
+// decode() rejects for an image that has already failed, so check it too.
+function useImageFailed(src?: string | null) {
+  const [failedSrc, setFailedSrc] = useState<string | null>(null)
+  const failed = !src || failedSrc === src
+  const markFailed = () => {
+    if (src) setFailedSrc(src)
+  }
+  const checkLoaded = (img: HTMLImageElement | null) => {
+    if (img?.complete) img.decode().catch(markFailed)
+  }
+  return { failed, markFailed, checkLoaded }
 }
 
 export function IconButton({

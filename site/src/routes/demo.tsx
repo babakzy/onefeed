@@ -17,7 +17,7 @@ import { useMemo, useState } from 'react'
 import { InterfaceCard } from '../components/InterfaceCard'
 import { Logo } from '../components/Logo'
 import { author } from '../lib/author'
-import { demoItems, demoTabs, type DemoTab } from '../lib/feed'
+import { demoTabs, sampleItems, type DemoTab } from '../lib/feed'
 
 export const Route = createFileRoute('/demo')({
   component: DemoPage,
@@ -49,7 +49,7 @@ function DemoPage() {
   const [showNew, setShowNew] = useState(false)
 
   const visible = useMemo(() => {
-    const filtered = demoItems.filter((item) => {
+    const filtered = sampleItems.filter((item) => {
       const id = item.id ?? item.sourceUrl
       if (view === 'done') return doneIds.includes(id)
       if (doneIds.includes(id)) return false
@@ -66,7 +66,7 @@ function DemoPage() {
   }, [doneIds, savedIds, showNew, tab, view])
 
   const counts = useMemo(() => {
-    const open = demoItems.filter((item) => !doneIds.includes(item.id ?? item.sourceUrl))
+    const open = sampleItems.filter((item) => !doneIds.includes(item.id ?? item.sourceUrl))
     return {
       jobs: open.filter((item) => item.tab === 'jobs').length,
       collaboration: open.filter((item) => item.tab === 'collaboration').length,
