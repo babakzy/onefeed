@@ -40,24 +40,24 @@ This repository is the interface: UI, local core, and the protocol agents use to
 The backend writes a structured sentence. The UI inserts people and companies inline, with image and link.
 
 ```
-Upwork · Outreach
-[Brightwave logo] Brightwave needs a product designer for a dashboard design
+Didon · Review
+[Didon logo] Didon needs a review of the work journal onboarding
 ```
 
 ```
-LinkedIn · Engage
-Daniel Reyes asked for feedback on his onboarding flow
-We're shipping a new onboarding this month and I'd love notes on where people get stuck.
+babakzy.com · Read
+Babak Sadeghzadeh asked for notes on the OneFeed card format
+The sample interface should read one JSON file. The cards should show a person, a company, and the sentence in that order.
 ```
 
 ```
-Inbox · Reply
-[avatar] Priya Shah asked whether the proposal covers the March launch
+babakzy.com · Connect
+[avatar] Babak Sadeghzadeh at [Didon logo] Didon shared a build update for the time tracker
 ```
 
 ```
-LinkedIn · Comment
-[avatar] Daniel Reyes at [Brightwave logo] Brightwave posted a hiring note
+LinkVoices · Reply
+[LinkVoices logo] LinkVoices's [avatar] Babak Sadeghzadeh asked whether the invoice copy is ready
 ```
 
 See [docs/feed.md](docs/feed.md) for the JSON and rendering rules.

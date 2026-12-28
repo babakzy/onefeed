@@ -1,22 +1,22 @@
 {
   "id": "itm_02",
-  "sourceUrl": "https://www.linkedin.com/posts/daniel-reyes-onboarding",
-  "sourceName": "LinkedIn",
-  "sourceFaviconUrl": "https://www.linkedin.com/favicon.ico",
-  "sourceBrandColor": "#0A66C2",
-  "action": "Engage",
+  "sourceUrl": "https://babakzy.com",
+  "sourceName": "babakzy.com",
+  "sourceFaviconUrl": "https://babakzy.com/favicon.ico",
+  "sourceBrandColor": "#111111",
+  "action": "Read",
   "people": [
     {
-      "name": "Daniel Reyes",
-      "avatarUrl": "https://example.com/avatars/daniel-reyes.png",
-      "url": "https://www.linkedin.com/in/daniel-reyes"
+      "name": "Babak Sadeghzadeh",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/20987819?v=4",
+      "url": "https://babakzy.com"
     }
   ],
   "company": null,
   "sentence": [
     { "type": "person", "index": 0 },
-    { "type": "text", "value": " asked for feedback on his onboarding flow" }
+    { "type": "text", "value": " asked for notes on the OneFeed card format" }
   ],
-  "content": "We're shipping a new onboarding this month and I'd love notes on where people get stuck.",
+  "content": "The sample interface should read one JSON file. The cards should show a person, a company, and the sentence in that order.",
   "publishedAt": "2026-12-25T14:02:00Z"
 }

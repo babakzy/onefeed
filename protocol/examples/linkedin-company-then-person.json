@@ -1,27 +1,27 @@
 {
   "id": "itm_04",
-  "sourceUrl": "https://www.linkedin.com/posts/brightwave-hiring-note",
-  "sourceName": "LinkedIn",
-  "sourceFaviconUrl": "https://www.linkedin.com/favicon.ico",
-  "sourceBrandColor": "#0A66C2",
-  "action": "Read",
+  "sourceUrl": "https://linkvoices.com",
+  "sourceName": "LinkVoices",
+  "sourceFaviconUrl": "https://linkvoices.com/favicon.ico",
+  "sourceBrandColor": "#111111",
+  "action": "Reply",
   "people": [
     {
-      "name": "Daniel Reyes",
-      "avatarUrl": "https://example.com/avatars/daniel-reyes.png",
-      "url": "https://www.linkedin.com/in/daniel-reyes"
+      "name": "Babak Sadeghzadeh",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/20987819?v=4",
+      "url": "https://babakzy.com"
     }
   ],
   "company": {
-    "name": "Brightwave",
-    "logoUrl": "https://example.com/logos/brightwave.png",
-    "url": "https://brightwave.example"
+    "name": "LinkVoices",
+    "logoUrl": "https://linkvoices.com/favicon.ico",
+    "url": "https://linkvoices.com"
   },
   "sentence": [
     { "type": "company" },
     { "type": "text", "value": "'s " },
     { "type": "person", "index": 0 },
-    { "type": "text", "value": " shared a hiring note" }
+    { "type": "text", "value": " asked whether the invoice copy is ready" }
   ],
   "content": null,
   "publishedAt": "2026-12-26T11:40:00Z"

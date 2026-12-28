@@ -15,24 +15,24 @@ content, if present
 Examples the UI can draw from JSON:
 
 ```
-[upwork icon] Upwork · Outreach
-[Brightwave logo] Brightwave needs a product designer for a dashboard design
+[didon icon] Didon · Review
+[Didon logo] Didon needs a review of the work journal onboarding
 ```
 
 ```
-[linkedin icon] LinkedIn · Engage
-[avatar] Daniel Reyes asked for feedback on his onboarding flow
-We're shipping a new onboarding this month and I'd love notes on where people get stuck.
+[babakzy.com icon] babakzy.com · Read
+[avatar] Babak Sadeghzadeh asked for notes on the OneFeed card format
+The sample interface should read one JSON file. The cards should show a person, a company, and the sentence in that order.
 ```
 
 ```
-[linkedin icon] LinkedIn · Connect
-[avatar] Daniel Reyes at [Brightwave logo] Brightwave is hiring a product designer
+[babakzy.com icon] babakzy.com · Connect
+[avatar] Babak Sadeghzadeh at [Didon logo] Didon shared a build update for the time tracker
 ```
 
 ```
-[linkedin icon] LinkedIn · Read
-[Brightwave logo] Brightwave's [avatar] Daniel Reyes shared a hiring note
+[linkvoices icon] LinkVoices · Reply
+[LinkVoices logo] LinkVoices's [avatar] Babak Sadeghzadeh asked whether the invoice copy is ready
 ```
 
 The last example is the same facts in a different order. The backend chooses the order. The UI only renders the parts.
@@ -111,20 +111,20 @@ Company:
 ```json
 {
   "id": "itm_01",
-  "sourceUrl": "https://www.upwork.com/jobs/~01brightwave",
-  "sourceName": "Upwork",
-  "sourceFaviconUrl": "https://www.upwork.com/favicon.ico",
-  "sourceBrandColor": "#14A800",
-  "action": "Outreach",
+  "sourceUrl": "https://didon.app",
+  "sourceName": "Didon",
+  "sourceFaviconUrl": "https://didon.app/favicon.ico",
+  "sourceBrandColor": "#87C198",
+  "action": "Review",
   "people": [],
   "company": {
-    "name": "Brightwave",
-    "logoUrl": "https://example.com/logos/brightwave.png",
-    "url": "https://brightwave.example"
+    "name": "Didon",
+    "logoUrl": "https://didon.app/apple-touch-icon.png",
+    "url": "https://didon.app"
   },
   "sentence": [
     { "type": "company" },
-    { "type": "text", "value": " needs a product designer for a dashboard design" }
+    { "type": "text", "value": " needs a review of the work journal onboarding" }
   ],
   "content": null,
   "publishedAt": "2026-12-24T08:10:00Z"
@@ -136,24 +136,24 @@ Person:
 ```json
 {
   "id": "itm_02",
-  "sourceUrl": "https://www.linkedin.com/posts/daniel-reyes-onboarding",
-  "sourceName": "LinkedIn",
-  "sourceFaviconUrl": "https://www.linkedin.com/favicon.ico",
-  "sourceBrandColor": "#0A66C2",
-  "action": "Engage",
+  "sourceUrl": "https://babakzy.com",
+  "sourceName": "babakzy.com",
+  "sourceFaviconUrl": "https://babakzy.com/favicon.ico",
+  "sourceBrandColor": "#111111",
+  "action": "Read",
   "people": [
     {
-      "name": "Daniel Reyes",
-      "avatarUrl": "https://example.com/avatars/daniel-reyes.png",
-      "url": "https://www.linkedin.com/in/daniel-reyes"
+      "name": "Babak Sadeghzadeh",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/20987819?v=4",
+      "url": "https://babakzy.com"
     }
   ],
   "company": null,
   "sentence": [
     { "type": "person", "index": 0 },
-    { "type": "text", "value": " asked for feedback on his onboarding flow" }
+    { "type": "text", "value": " asked for notes on the OneFeed card format" }
   ],
-  "content": "We're shipping a new onboarding this month and I'd love notes on where people get stuck.",
+  "content": "The sample interface should read one JSON file. The cards should show a person, a company, and the sentence in that order.",
   "publishedAt": "2026-12-25T14:02:00Z"
 }
 ```
@@ -163,28 +163,28 @@ Person, then company:
 ```json
 {
   "id": "itm_03",
-  "sourceUrl": "https://www.linkedin.com/posts/daniel-reyes-hiring",
-  "sourceName": "LinkedIn",
-  "sourceFaviconUrl": "https://www.linkedin.com/favicon.ico",
-  "sourceBrandColor": "#0A66C2",
+  "sourceUrl": "https://babakzy.com",
+  "sourceName": "babakzy.com",
+  "sourceFaviconUrl": "https://babakzy.com/favicon.ico",
+  "sourceBrandColor": "#111111",
   "action": "Connect",
   "people": [
     {
-      "name": "Daniel Reyes",
-      "avatarUrl": "https://example.com/avatars/daniel-reyes.png",
-      "url": "https://www.linkedin.com/in/daniel-reyes"
+      "name": "Babak Sadeghzadeh",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/20987819?v=4",
+      "url": "https://babakzy.com"
     }
   ],
   "company": {
-    "name": "Brightwave",
-    "logoUrl": "https://example.com/logos/brightwave.png",
-    "url": "https://brightwave.example"
+    "name": "Didon",
+    "logoUrl": "https://didon.app/apple-touch-icon.png",
+    "url": "https://didon.app"
   },
   "sentence": [
     { "type": "person", "index": 0 },
     { "type": "text", "value": " at " },
     { "type": "company" },
-    { "type": "text", "value": " is hiring a product designer" }
+    { "type": "text", "value": " shared a build update for the time tracker" }
   ],
   "content": null,
   "publishedAt": "2026-12-26T09:15:00Z"
@@ -196,28 +196,28 @@ Company, then person:
 ```json
 {
   "id": "itm_04",
-  "sourceUrl": "https://www.linkedin.com/posts/brightwave-hiring-note",
-  "sourceName": "LinkedIn",
-  "sourceFaviconUrl": "https://www.linkedin.com/favicon.ico",
-  "sourceBrandColor": "#0A66C2",
-  "action": "Read",
+  "sourceUrl": "https://linkvoices.com",
+  "sourceName": "LinkVoices",
+  "sourceFaviconUrl": "https://linkvoices.com/favicon.ico",
+  "sourceBrandColor": "#111111",
+  "action": "Reply",
   "people": [
     {
-      "name": "Daniel Reyes",
-      "avatarUrl": "https://example.com/avatars/daniel-reyes.png",
-      "url": "https://www.linkedin.com/in/daniel-reyes"
+      "name": "Babak Sadeghzadeh",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/20987819?v=4",
+      "url": "https://babakzy.com"
     }
   ],
   "company": {
-    "name": "Brightwave",
-    "logoUrl": "https://example.com/logos/brightwave.png",
-    "url": "https://brightwave.example"
+    "name": "LinkVoices",
+    "logoUrl": "https://linkvoices.com/favicon.ico",
+    "url": "https://linkvoices.com"
   },
   "sentence": [
     { "type": "company" },
     { "type": "text", "value": "'s " },
     { "type": "person", "index": 0 },
-    { "type": "text", "value": " shared a hiring note" }
+    { "type": "text", "value": " asked whether the invoice copy is ready" }
   ],
   "content": null,
   "publishedAt": "2026-12-26T11:40:00Z"

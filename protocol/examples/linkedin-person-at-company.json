@@ -1,27 +1,27 @@
 {
   "id": "itm_03",
-  "sourceUrl": "https://www.linkedin.com/posts/daniel-reyes-hiring",
-  "sourceName": "LinkedIn",
-  "sourceFaviconUrl": "https://www.linkedin.com/favicon.ico",
-  "sourceBrandColor": "#0A66C2",
+  "sourceUrl": "https://babakzy.com",
+  "sourceName": "babakzy.com",
+  "sourceFaviconUrl": "https://babakzy.com/favicon.ico",
+  "sourceBrandColor": "#111111",
   "action": "Connect",
   "people": [
     {
-      "name": "Daniel Reyes",
-      "avatarUrl": "https://example.com/avatars/daniel-reyes.png",
-      "url": "https://www.linkedin.com/in/daniel-reyes"
+      "name": "Babak Sadeghzadeh",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/20987819?v=4",
+      "url": "https://babakzy.com"
     }
   ],
   "company": {
-    "name": "Brightwave",
-    "logoUrl": "https://example.com/logos/brightwave.png",
-    "url": "https://brightwave.example"
+    "name": "Didon",
+    "logoUrl": "https://didon.app/apple-touch-icon.png",
+    "url": "https://didon.app"
   },
   "sentence": [
     { "type": "person", "index": 0 },
     { "type": "text", "value": " at " },
     { "type": "company" },
-    { "type": "text", "value": " is hiring a product designer" }
+    { "type": "text", "value": " shared a build update for the time tracker" }
   ],
   "content": null,
   "publishedAt": "2026-12-26T09:15:00Z"
