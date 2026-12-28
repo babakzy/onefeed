@@ -1,12 +1,12 @@
 # OneFeed
 
-**One feed for work, learning, and anything that needs your decision.**
+**One feed for everything needs human action.**
 
 People already scroll. OneFeed turns that habit into work. Instead of opening a different agent UI for every algorithm, you connect your agents to one local feed, or use a premade agent. Jobs, people, emails, comments, reviews, and other items that need a human land in the same stream. You scroll, decide, like, or dislike. The agents learn what to bring next.
 
 OneFeed is open source. You run it on your machine and connect the agents you choose.
 
-> **Status: planning.** There is no app code yet. The item format and docs are in this repository. The next step is a feed UI that renders cards from sample JSON.
+> **Status: planning.** There is no feed app yet. The item format and docs are in this repository. A landing page and docs site live in [`site/`](site/). The next product step is a feed UI that renders cards from sample JSON.
 
 ## Why OneFeed
 
@@ -78,7 +78,17 @@ The agent chooses the source and the algorithm. OneFeed shows the item and recor
 
 OneFeed is meant to run on your machine. Your feed, feedback, and connected agents stay under your control.
 
-Install and first-run steps will land here when the app exists. Until then, the contract is the JSON in [`protocol/`](protocol/).
+The feed app is not ready yet. Until then, the contract is the JSON in [`protocol/`](protocol/).
+
+To run the landing page and docs site:
+
+```bash
+cd site
+pnpm install
+pnpm dev
+```
+
+Open [http://localhost:3000](http://localhost:3000). Docs are at [http://localhost:3000/docs](http://localhost:3000/docs). The sample feed is at [http://localhost:3000/demo](http://localhost:3000/demo).
 
 ## Connect an agent
 
@@ -102,6 +112,7 @@ OneFeed stores this locally. You can inspect it, and you can disconnect an agent
 | --- | --- |
 | [`docs/`](docs/README.md) | Feed format, agents, and system notes |
 | [`protocol/`](protocol/README.md) | Item schema and sample JSON |
+| [`site/`](site/README.md) | Landing page and docs website |
 | [`ui/`](ui/README.md) | Local feed interface |
 | [`core/`](core/README.md) | Local storage, feed API, and agent connections |
 | [`PLAN.md`](PLAN.md) | What to build first |

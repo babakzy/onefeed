@@ -36,7 +36,7 @@ The UI should run on sample JSON alone.
 
 | Decision | Suggested default |
 | --- | --- |
-| Stack for core and UI | Easy local install |
+| Stack for core and UI | Easy local install. The public site uses TanStack Start. |
 | Local storage | Single-user, zero setup, easy export |
 | Agent transport | MCP, local API, or both |
 | AI model | Optional. User brings a key or a local model. |

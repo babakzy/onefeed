@@ -10,4 +10,10 @@
 .DS_Store
 Thumbs.db
 
+# Site
+site/node_modules/
+site/dist/
+site/.tanstack/
+site/.output/
+
 # Add language-specific entries once the stack is chosen
