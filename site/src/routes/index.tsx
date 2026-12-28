@@ -1,5 +1,6 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { BookOpen } from 'lucide-react'
+import { useEffect } from 'react'
 
 import { AlgorithmBento } from '../components/AlgorithmBento'
 import { SiteFooter } from '../components/SiteFooter'

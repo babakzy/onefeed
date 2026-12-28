@@ -5,12 +5,12 @@ import { isDocSlug } from '../../lib/docs'
 import { loadDoc } from '../../lib/load-doc'
 
 export const Route = createFileRoute('/docs/$slug')({
-  loader: async ({ params }) => {
+  loader: ({ params }) => {
     if (!isDocSlug(params.slug)) {
       throw notFound()
     }
 
-    const doc = await loadDoc({ data: params.slug })
+    const doc = loadDoc(params.slug)
     if (!doc) {
       throw notFound()
     }

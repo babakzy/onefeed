@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting...</title>
+    <script>
+      // Single Page App redirect for GitHub Pages
+      // Converts /onefeed/docs/getting-started to /onefeed/?p=/docs/getting-started
+      // Then index.html script restores the original path for client-side routing
+      (function() {
+        var base = '/onefeed';
+        var path = window.location.pathname;
+        
+        // Remove base path if present
+        if (path.startsWith(base)) {
+          path = path.slice(base.length) || '/';
+        }
+        
+        // Redirect to index with path as query param
+        var search = window.location.search;
+        var hash = window.location.hash;
+        var redirectUrl = base + '/?p=' + encodeURIComponent(path) + (search ? '&q=' + encodeURIComponent(search) : '') + hash;
+        
+        window.location.replace(redirectUrl);
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Redirecting...</p>
+  </body>
+</html>

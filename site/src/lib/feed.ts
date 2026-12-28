@@ -1,4 +1,5 @@
 import items from '../../../protocol/examples/feed.json'
+import { assetUrl } from './assets'
 
 export type SentencePart =
   | { type: 'text'; value: string }
@@ -68,27 +69,27 @@ export const demoTabs: {
 const people = {
   maya: {
     name: 'Maya Okafor',
-    avatarUrl: '/images/people/maya-okafor.jpg',
+    avatarUrl: assetUrl('/images/people/maya-okafor.jpg'),
     url: 'https://www.linkedin.com/in/maya-okafor',
   },
   daniel: {
     name: 'Daniel Reyes',
-    avatarUrl: '/images/people/daniel-reyes.jpg',
+    avatarUrl: assetUrl('/images/people/daniel-reyes.jpg'),
     url: 'https://www.linkedin.com/in/daniel-reyes',
   },
   priya: {
     name: 'Priya Shah',
-    avatarUrl: '/images/people/priya-shah.jpg',
+    avatarUrl: assetUrl('/images/people/priya-shah.jpg'),
     url: null,
   },
   jonas: {
     name: 'Jonas Berg',
-    avatarUrl: '/images/people/jonas-berg.jpg',
+    avatarUrl: assetUrl('/images/people/jonas-berg.jpg'),
     url: null,
   },
   nina: {
     name: 'Nina Alvarez',
-    avatarUrl: '/images/people/nina-alvarez.jpg',
+    avatarUrl: assetUrl('/images/people/nina-alvarez.jpg'),
     url: 'https://www.linkedin.com/in/nina-alvarez',
   },
 } as const
@@ -96,22 +97,22 @@ const people = {
 const companies = {
   brightwave: {
     name: 'Brightwave',
-    logoUrl: '/logos/didon.svg',
+    logoUrl: assetUrl('/logos/didon.svg'),
     url: 'https://brightwave.example',
   },
   northwind: {
     name: 'Northwind',
-    logoUrl: '/logos/linkvoices.png',
+    logoUrl: assetUrl('/logos/linkvoices.png'),
     url: 'https://northwind.example',
   },
   fieldnote: {
     name: 'Fieldnote',
-    logoUrl: '/logos/babakzy.svg',
+    logoUrl: assetUrl('/logos/babakzy.svg'),
     url: 'https://fieldnote.example',
   },
   paper: {
     name: 'Paper',
-    logoUrl: '/logos/paper.png',
+    logoUrl: assetUrl('/logos/paper.png'),
     url: 'https://paper.design',
   },
 } as const
@@ -122,7 +123,7 @@ export const demoItems: DemoItem[] = [
     tab: 'jobs',
     sourceUrl: 'https://www.upwork.com/jobs/~01brightwave',
     sourceName: 'Upwork',
-    sourceFaviconUrl: '/favicons/upwork.svg',
+    sourceFaviconUrl: assetUrl('/favicons/upwork.svg'),
     sourceBrandColor: '#14A800',
     action: 'Outreach',
     people: [],
@@ -145,7 +146,7 @@ export const demoItems: DemoItem[] = [
     tab: 'people',
     sourceUrl: 'https://www.linkedin.com/in/maya-okafor',
     sourceName: 'LinkedIn',
-    sourceFaviconUrl: '/favicons/linkedin.svg',
+    sourceFaviconUrl: assetUrl('/favicons/linkedin.svg'),
     sourceBrandColor: '#0A66C2',
     action: 'Connect',
     people: [people.maya],
@@ -172,7 +173,7 @@ export const demoItems: DemoItem[] = [
     tab: 'people',
     sourceUrl: 'https://x.com/daniel-reyes-onboarding',
     sourceName: 'X',
-    sourceFaviconUrl: '/favicons/x.svg',
+    sourceFaviconUrl: assetUrl('/favicons/x.svg'),
     sourceBrandColor: '#0F1A14',
     action: 'Engage',
     people: [people.daniel],
@@ -191,7 +192,7 @@ export const demoItems: DemoItem[] = [
     tab: 'todo',
     sourceUrl: 'https://mail.example/priya-shah',
     sourceName: 'Gmail',
-    sourceFaviconUrl: '/favicons/gmail.svg',
+    sourceFaviconUrl: assetUrl('/favicons/gmail.svg'),
     sourceBrandColor: '#EA4335',
     action: 'Answer',
     people: [people.priya],
@@ -211,7 +212,7 @@ export const demoItems: DemoItem[] = [
     tab: 'collaboration',
     sourceUrl: 'https://www.youtube.com/watch?v=demo',
     sourceName: 'YouTube',
-    sourceFaviconUrl: '/favicons/youtube.svg',
+    sourceFaviconUrl: assetUrl('/favicons/youtube.svg'),
     sourceBrandColor: '#FF0000',
     action: 'Watch',
     people: [people.jonas],
@@ -232,7 +233,7 @@ export const demoItems: DemoItem[] = [
     tab: 'jobs',
     sourceUrl: 'https://www.linkedin.com/posts/daniel-reyes-hiring',
     sourceName: 'LinkedIn',
-    sourceFaviconUrl: '/favicons/linkedin.svg',
+    sourceFaviconUrl: assetUrl('/favicons/linkedin.svg'),
     sourceBrandColor: '#0A66C2',
     action: 'Connect',
     people: [people.daniel],
@@ -253,7 +254,7 @@ export const demoItems: DemoItem[] = [
     tab: 'todo',
     sourceUrl: 'https://linear.example/invoice',
     sourceName: 'Linear',
-    sourceFaviconUrl: '/favicons/linear.svg',
+    sourceFaviconUrl: assetUrl('/favicons/linear.svg'),
     sourceBrandColor: '#5E6AD2',
     action: 'Solve',
     people: [],
@@ -272,7 +273,7 @@ export const demoItems: DemoItem[] = [
     tab: 'marketing',
     sourceUrl: 'https://www.linkedin.com/posts/brightwave-hiring-note',
     sourceName: 'LinkedIn',
-    sourceFaviconUrl: '/favicons/linkedin.svg',
+    sourceFaviconUrl: assetUrl('/favicons/linkedin.svg'),
     sourceBrandColor: '#0A66C2',
     action: 'Read',
     people: [people.daniel],
@@ -295,7 +296,7 @@ export const demoItems: DemoItem[] = [
     tab: 'collaboration',
     sourceUrl: 'https://www.linkedin.com/in/nina-alvarez',
     sourceName: 'LinkedIn',
-    sourceFaviconUrl: '/favicons/linkedin.svg',
+    sourceFaviconUrl: assetUrl('/favicons/linkedin.svg'),
     sourceBrandColor: '#0A66C2',
     action: 'Create',
     people: [people.nina],
@@ -314,7 +315,7 @@ export const demoItems: DemoItem[] = [
     tab: 'marketing',
     sourceUrl: 'https://paper.example/tools',
     sourceName: 'Paper',
-    sourceFaviconUrl: '/favicons/paper.svg',
+    sourceFaviconUrl: assetUrl('/favicons/paper.svg'),
     sourceBrandColor: '#1F6B4F',
     action: 'Use',
     people: [],
