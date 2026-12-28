@@ -1,0 +1,8 @@
+{
+  "name": "onefeed",
+  "private": true,
+  "scripts": {
+    "validate:protocol": "node protocol/validate.mjs protocol/examples",
+    "test:protocol": "node --test protocol/validate.test.mjs"
+  }
+}
