@@ -16,3 +16,5 @@ Notable changes are listed here, following [Keep a Changelog](https://keepachang
 ### Changed
 
 - Slogan and product copy: One Interface for everything needs human action.
+- `/demo` renders its cards from `protocol/examples/feed.json`
+- Cards show initials when an avatar or logo is missing or does not load

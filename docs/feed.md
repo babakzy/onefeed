@@ -54,6 +54,8 @@ Other rules:
 - `sourceBrandColor` tints the source chip.
 - `action` is free text and is shown as written.
 - Show `content` under the sentence when it is present.
+- If an avatar or logo is missing or does not load, show the initials of the name instead.
+- If a `person` part points to an index that is not in `people`, skip that part. Do not fail the card.
 - The card opens `sourceUrl`, except when the user clicks a person or company link.
 
 ## Item JSON

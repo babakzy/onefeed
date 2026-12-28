@@ -8,6 +8,7 @@ import {
 import { useState } from 'react'
 
 import {
+  personAt,
   railBackground,
   type Company,
   type DemoItem,
@@ -112,7 +113,7 @@ export function InterfaceCard({
                 )
               }
               if (part.type === 'person') {
-                const person = item.people[part.index]
+                const person = personAt(item, part.index)
                 return person ? <PersonName key={index} person={person} /> : null
               }
               return item.company ? (
