@@ -2,8 +2,10 @@ import { Link, createFileRoute } from '@tanstack/react-router'
 import { BookOpen } from 'lucide-react'
 
 import { AlgorithmBento } from '../components/AlgorithmBento'
+import { GithubIcon } from '../components/BrandIcons'
 import { SiteFooter } from '../components/SiteFooter'
 import { SiteHeader } from '../components/SiteHeader'
+import { repo } from '../lib/author'
 
 export const Route = createFileRoute('/')({ component: Home })
 
@@ -49,6 +51,15 @@ function Home() {
               <BookOpen size={15} />
               Read the docs
             </Link>
+            <a
+              href={repo.github}
+              className="btn btn-ghost"
+              rel="noreferrer"
+              target="_blank"
+            >
+              <GithubIcon size={15} />
+              GitHub
+            </a>
           </div>
           <p className="mt-7 mb-0 max-w-[36rem] text-[14px] text-mute">
             The local app is still being built. The item format and docs are

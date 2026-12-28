@@ -14,9 +14,10 @@ import {
 } from 'lucide-react'
 import { useMemo, useState } from 'react'
 
+import { GithubIcon } from '../components/BrandIcons'
 import { InterfaceCard } from '../components/InterfaceCard'
 import { Logo } from '../components/Logo'
-import { author } from '../lib/author'
+import { author, repo } from '../lib/author'
 import { demoTabs, sampleItems, type DemoTab } from '../lib/feed'
 
 export const Route = createFileRoute('/demo')({
@@ -122,14 +123,23 @@ function DemoPage() {
                 <House size={16} />
                 Site
               </Link>
+              <a
+                href={repo.github}
+                className="inline-flex items-center gap-2.5 rounded-full px-3 py-[11px] text-[15px] font-medium text-ink no-underline hover:bg-wash"
+                rel="noreferrer"
+                target="_blank"
+              >
+                <GithubIcon size={16} />
+                GitHub
+              </a>
             </nav>
-            <p className="mt-4 mb-0 rounded-full bg-leaf px-4 py-3 text-center text-[14px] font-semibold text-white">
+            <p className="chip mt-5 mb-0 w-full justify-center py-2">
               Sample interface
             </p>
           </div>
           <a
             href={author.site}
-            className="flex items-center gap-3 rounded-[8px] px-2 py-2 no-underline hover:bg-wash"
+            className="flex items-center gap-3 rounded-[10px] px-2 py-2 no-underline hover:bg-wash"
             rel="noreferrer"
             target="_blank"
           >
@@ -138,11 +148,13 @@ function DemoPage() {
               alt={author.name}
               width={40}
               height={40}
-              className="h-10 w-10 rounded-full object-cover ring-1 ring-line"
+              className="avatar h-10 w-10 rounded-full"
             />
-            <span>
-              <span className="block text-[14px] font-semibold text-ink">{author.name}</span>
-              <span className="block text-[12px] text-mute">{author.siteLabel}</span>
+            <span className="min-w-0">
+              <span className="block truncate text-[14px] font-semibold text-ink">
+                {author.shortName}
+              </span>
+              <span className="block truncate text-[12px] text-mute">{author.siteLabel}</span>
             </span>
           </a>
         </aside>
@@ -161,7 +173,7 @@ function DemoPage() {
                 alt={author.name}
                 width={32}
                 height={32}
-                className="h-8 w-8 rounded-full object-cover ring-1 ring-line"
+                className="avatar h-8 w-8 rounded-full"
               />
             </a>
           </div>
@@ -213,7 +225,7 @@ function DemoPage() {
               onClick={() => setShowNew(true)}
               className="border-0 border-b border-line bg-surface py-3 text-[13px] font-semibold text-leaf"
             >
-              Show 5 new items
+              Show new items
             </button>
           ) : null}
 

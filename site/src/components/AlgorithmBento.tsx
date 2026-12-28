@@ -13,11 +13,11 @@ const daniel = {
 }
 const brightwave = {
   name: 'Brightwave',
-  src: assetUrl('/logos/didon.svg'),
+  src: assetUrl('/logos/brightwave.svg'),
 }
 const northwind = {
   name: 'Northwind',
-  src: assetUrl('/logos/linkvoices.png'),
+  src: assetUrl('/logos/northwind.svg'),
 }
 
 const socialPills = [
@@ -96,7 +96,7 @@ function CardHeading({
 function PersonChip({ name, src }: { name: string; src: string }) {
   return (
     <span className="inline-flex items-center gap-1.5 align-middle whitespace-nowrap">
-      <Avatar src={src} name={name} size={22} />
+      <Avatar src={src} name={name} size={24} />
       <span className="font-semibold text-ink">{name}</span>
     </span>
   )
@@ -105,7 +105,7 @@ function PersonChip({ name, src }: { name: string; src: string }) {
 function CompanyChip({ name, src }: { name: string; src: string }) {
   return (
     <span className="inline-flex items-center gap-1.5 align-middle whitespace-nowrap">
-      <CompanyMark src={src} name={name} size={22} />
+      <CompanyMark src={src} name={name} size={24} />
       <span className="font-semibold text-ink">{name}</span>
     </span>
   )

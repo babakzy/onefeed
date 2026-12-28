@@ -20,7 +20,7 @@ import { Avatar, CompanyMark, IconButton } from './ui'
 function PersonName({ person }: { person: Person }) {
   const inner = (
     <>
-      <Avatar src={person.avatarUrl} name={person.name} size={22} />
+      <Avatar src={person.avatarUrl} name={person.name} size={24} />
       <span className="font-semibold text-ink">{person.name}</span>
     </>
   )
@@ -29,7 +29,7 @@ function PersonName({ person }: { person: Person }) {
     return (
       <a
         href={person.url}
-        className="inline-flex items-center gap-1.5 align-middle whitespace-nowrap no-underline hover:underline"
+        className="inline-flex items-center gap-1.5 align-middle whitespace-nowrap no-underline hover:underline hover:decoration-line underline-offset-[3px]"
         rel="noreferrer"
         target="_blank"
       >
@@ -44,7 +44,7 @@ function PersonName({ person }: { person: Person }) {
 function CompanyName({ company }: { company: Company }) {
   const inner = (
     <>
-      <CompanyMark src={company.logoUrl} name={company.name} size={22} />
+      <CompanyMark src={company.logoUrl} name={company.name} size={24} />
       <span className="font-semibold text-ink">{company.name}</span>
     </>
   )
@@ -53,7 +53,7 @@ function CompanyName({ company }: { company: Company }) {
     return (
       <a
         href={company.url}
-        className="inline-flex items-center gap-1.5 align-middle whitespace-nowrap no-underline hover:underline"
+        className="inline-flex items-center gap-1.5 align-middle whitespace-nowrap no-underline hover:underline hover:decoration-line underline-offset-[3px]"
         rel="noreferrer"
         target="_blank"
       >
@@ -97,7 +97,7 @@ export function InterfaceCard({
           alt=""
           width={16}
           height={16}
-          className="h-4 w-4 bg-transparent object-contain"
+          className="h-4 w-4 rounded-[3px] object-contain"
         />
       </div>
       <div className="min-w-0 flex-1 px-5 py-5">

@@ -51,8 +51,8 @@ export function Avatar({
         width={size}
         height={size}
         onError={image.markFailed}
-        className="inline-block shrink-0 bg-wash object-cover align-middle"
-        style={{ width: size, height: size, borderRadius: radius, verticalAlign: 'middle' }}
+        className="avatar"
+        style={{ width: size, height: size, borderRadius: radius }}
       />
     )
   }
@@ -60,7 +60,7 @@ export function Avatar({
   return (
     <span
       aria-hidden="true"
-      className="inline-flex shrink-0 items-center justify-center bg-leaf-soft align-middle text-[11px] font-bold text-ink-soft"
+      className="inline-flex shrink-0 items-center justify-center bg-leaf-soft text-[11px] font-bold text-ink-soft"
       style={{ width: size, height: size, borderRadius: radius, verticalAlign: 'middle' }}
     >
       {initials}
@@ -81,10 +81,7 @@ export function CompanyMark({
 
   if (src && !image.failed) {
     return (
-      <span
-        className="inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[6px] bg-white align-middle ring-1 ring-line"
-        style={{ width: size, height: size, verticalAlign: 'middle' }}
-      >
+      <span className="mark" style={{ width: size, height: size }}>
         <img
           ref={image.checkLoaded}
           src={src}
@@ -92,7 +89,6 @@ export function CompanyMark({
           width={size}
           height={size}
           onError={image.markFailed}
-          className="h-full w-full object-contain"
         />
       </span>
     )
@@ -142,14 +138,8 @@ export function IconButton({
       aria-label={label}
       title={label}
       onClick={onClick}
-      className={cx(
-        'inline-flex h-8 w-8 items-center justify-center rounded-full border-0 bg-transparent transition-colors',
-        active
-          ? 'bg-leaf-soft text-leaf'
-          : tone === 'leaf'
-            ? 'text-leaf hover:bg-wash'
-            : 'text-faint hover:bg-wash hover:text-mute',
-      )}
+      className={cx('icon-btn', tone === 'leaf' && 'icon-btn-leaf')}
+      data-active={active ? 'true' : undefined}
     >
       {children}
     </button>
