@@ -6,6 +6,7 @@ Read in this order:
 2. [Interface](feed.md): card layout and the item JSON the UI renders
 3. [Agents](agents.md): how outside agents connect and receive feedback
 4. [System](system.md): local UI, core, privacy
+5. [Themes](themes.md): light, dark, and custom themes
 
 The build order is in [PLAN.md](../PLAN.md).
 

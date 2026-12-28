@@ -88,7 +88,7 @@ export function InterfaceCard({
   return (
     <article className="flex border-b border-line bg-surface">
       <div
-        className="flex w-10 shrink-0 items-start justify-center pt-[22px]"
+        className="flex w-10 shrink-0 items-start justify-center border-r border-line pt-[22px]"
         style={{ background: railBackground(item.sourceBrandColor) }}
         title={item.sourceName}
       >
@@ -158,12 +158,12 @@ export function InterfaceCard({
 
         {demo.media ? (
           <div className="mb-3 overflow-hidden rounded-[8px] bg-wash">
-            <div className="flex h-40 items-end justify-between bg-[linear-gradient(135deg,#d7e4dc,#f3f6f4)] px-4 py-3">
+            <div className="media-preview flex h-40 items-end justify-between px-4 py-3">
               <span className="text-[13px] font-semibold text-mute">
                 {demo.media === 'video' ? 'Video' : 'Image'}
               </span>
               {demo.mediaLabel ? (
-                <span className="rounded-full bg-ink-soft px-2 py-0.5 text-[12px] font-semibold text-white">
+                <span className="rounded-full bg-strong px-2 py-0.5 text-[12px] font-semibold text-on-strong">
                   {demo.mediaLabel}
                 </span>
               ) : null}
@@ -184,7 +184,7 @@ export function InterfaceCard({
                   onClick={() => setChoice(option)}
                   className={`rounded-full border-0 px-3 py-1.5 text-[13px] font-semibold ${
                     choice === option
-                      ? 'bg-ink text-white'
+                      ? 'bg-ink text-on-ink'
                       : 'bg-wash text-ink hover:bg-leaf-soft'
                   }`}
                 >

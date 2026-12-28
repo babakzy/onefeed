@@ -1,22 +1,83 @@
 @import "tailwindcss";
 
+/* Theme tokens. Add a block with these variables to create a custom theme. */
+:root {
+  color-scheme: light;
+  --paper: #f7f8f6;
+  --surface: #ffffff;
+  --ink: #101612;
+  --ink-soft: #122018;
+  --mute: #5b6660;
+  --faint: #67726c;
+  --line: #e3e8e4;
+  --wash: #eef2ef;
+  --leaf: #1b6b4c;
+  --leaf-hover: #15573d;
+  --leaf-soft: #dceae3;
+  --on-leaf: #ffffff;
+  --strong: #122018;
+  --strong-hover: #0c1611;
+  --on-strong: #ffffff;
+  --on-ink: #ffffff;
+  --warm: #f3edd4;
+  --highlight: #f3e38a;
+  --dash: #aeb8b2;
+  --mark-bg: #ffffff;
+  --card-shadow: 0 1px 2px rgb(16 22 18 / 0.04), 0 8px 24px rgb(16 22 18 / 0.04);
+  --ring-shadow: 0 0 0 1px rgb(16 22 18 / 0.08);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0d1411;
+  --surface: #131c17;
+  --ink: #edf4f0;
+  --ink-soft: #c8d8d0;
+  --mute: #9fb0a7;
+  --faint: #84958c;
+  --line: #27342d;
+  --wash: #1a251f;
+  --leaf: #6fd39d;
+  --leaf-hover: #88dfb0;
+  --leaf-soft: #1b3a2b;
+  --on-leaf: #06150d;
+  --strong: #22352a;
+  --strong-hover: #2c4436;
+  --on-strong: #f3f8f5;
+  --on-ink: #0c130f;
+  --warm: #3a3320;
+  --highlight: #6b571c;
+  --dash: #56645c;
+  --mark-bg: #e9f1ec;
+  --card-shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 8px 24px rgb(0 0 0 / 0.25);
+  --ring-shadow: 0 0 0 1px rgb(243 248 245 / 0.12);
+}
+
 @theme {
   --font-sans: "Geist", "Noto Sans", system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --color-paper: #f7f8f6;
-  --color-surface: #ffffff;
-  --color-ink: #101612;
-  --color-ink-soft: #122018;
-  --color-mute: #5b6660;
-  --color-faint: #8a948f;
-  --color-line: #e3e8e4;
-  --color-wash: #eef2ef;
-  --color-leaf: #1b6b4c;
-  --color-leaf-hover: #15573d;
-  --color-leaf-soft: #dceae3;
-  --color-dash: #aeb8b2;
-  --shadow-card: 0 1px 2px rgb(16 22 18 / 0.04), 0 8px 24px rgb(16 22 18 / 0.04);
-  --shadow-ring: 0 0 0 1px var(--color-line);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-mute: var(--mute);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-wash: var(--wash);
+  --color-leaf: var(--leaf);
+  --color-leaf-hover: var(--leaf-hover);
+  --color-leaf-soft: var(--leaf-soft);
+  --color-on-leaf: var(--on-leaf);
+  --color-strong: var(--strong);
+  --color-strong-hover: var(--strong-hover);
+  --color-on-strong: var(--on-strong);
+  --color-on-ink: var(--on-ink);
+  --color-warm: var(--warm);
+  --color-highlight: var(--highlight);
+  --color-dash: var(--dash);
+  --color-mark-bg: var(--mark-bg);
+  --shadow-card: var(--card-shadow);
+  --shadow-ring: var(--ring-shadow);
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 14px;
@@ -25,8 +86,8 @@
 
 @layer base {
   html {
-    background: var(--color-paper);
-    color: var(--color-ink);
+    background: var(--paper);
+    color: var(--ink);
     scroll-behavior: smooth;
   }
 
@@ -36,8 +97,8 @@
     font-family: var(--font-sans);
     font-size: 15px;
     line-height: 1.5;
-    background: var(--color-paper);
-    color: var(--color-ink);
+    background: var(--paper);
+    color: var(--ink);
     text-rendering: optimizeLegibility;
   }
 
@@ -111,7 +172,7 @@
 
   .btn-primary {
     background: var(--color-leaf);
-    color: white;
+    color: var(--color-on-leaf);
     box-shadow: 0 1px 0 rgb(16 22 18 / 0.08);
   }
 
@@ -120,12 +181,12 @@
   }
 
   .btn-dark {
-    background: var(--color-ink-soft);
-    color: white;
+    background: var(--color-strong);
+    color: var(--color-on-strong);
   }
 
   .btn-dark:hover {
-    background: #0c1611;
+    background: var(--color-strong-hover);
   }
 
   .btn-secondary,
@@ -229,7 +290,7 @@
     align-items: center;
     justify-content: center;
     border-radius: 6px;
-    background: white;
+    background: var(--color-mark-bg);
     box-shadow: var(--shadow-ring);
     vertical-align: middle;
   }
@@ -238,6 +299,10 @@
     width: 100%;
     height: 100%;
     object-fit: contain;
+  }
+
+  .media-preview {
+    background: linear-gradient(135deg, var(--color-leaf-soft), var(--color-wash));
   }
 }
 
@@ -259,10 +324,10 @@
 }
 
 .bento-news {
-  background: var(--color-ink-soft) !important;
+  background: var(--color-strong) !important;
   border-color: transparent !important;
   box-shadow: none !important;
-  color: #fff;
+  color: var(--color-on-strong);
 }
 
 @media (min-width: 1024px) {
@@ -366,8 +431,8 @@
 
 .docs-body pre {
   overflow-x: auto;
-  background: var(--color-ink-soft);
-  color: #ffffff;
+  background: var(--color-strong);
+  color: var(--color-on-strong);
   padding: 1rem 1.1rem;
   font-size: 13px;
   line-height: 1.55;

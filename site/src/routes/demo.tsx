@@ -17,6 +17,7 @@ import { useMemo, useState } from 'react'
 import { GithubIcon } from '../components/BrandIcons'
 import { InterfaceCard } from '../components/InterfaceCard'
 import { Logo } from '../components/Logo'
+import { ThemeToggle } from '../components/ThemeToggle'
 import { author, repo } from '../lib/author'
 import { demoTabs, sampleItems, type DemoTab } from '../lib/feed'
 
@@ -132,6 +133,7 @@ function DemoPage() {
                 <GithubIcon size={16} />
                 GitHub
               </a>
+              <ThemeToggle withLabel />
             </nav>
             <p className="chip mt-5 mb-0 w-full justify-center py-2">
               Sample interface
@@ -162,20 +164,23 @@ function DemoPage() {
         <main className="flex min-h-screen w-full max-w-[860px] flex-col border-line bg-surface pb-16 md:border-x md:pb-0">
           <div className="flex items-center justify-between border-b border-line px-4 py-3 md:hidden">
             <Logo />
-            <a
-              href={author.site}
-              className="inline-flex items-center gap-2 no-underline"
-              rel="noreferrer"
-              target="_blank"
-            >
-              <img
-                src={author.photo}
-                alt={author.name}
-                width={32}
-                height={32}
-                className="avatar h-8 w-8 rounded-full"
-              />
-            </a>
+            <div className="flex items-center gap-1">
+              <ThemeToggle />
+              <a
+                href={author.site}
+                className="inline-flex items-center gap-2 no-underline"
+                rel="noreferrer"
+                target="_blank"
+              >
+                <img
+                  src={author.photo}
+                  alt={author.name}
+                  width={32}
+                  height={32}
+                  className="avatar h-8 w-8 rounded-full"
+                />
+              </a>
+            </div>
           </div>
 
           {view === 'interface' ? (
@@ -193,7 +198,7 @@ function DemoPage() {
                     type="button"
                     onClick={() => setTab(item.id)}
                     className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold ${
-                      active ? 'bg-ink text-white' : 'bg-wash text-ink'
+                      active ? 'bg-ink text-on-ink' : 'bg-wash text-ink'
                     }`}
                   >
                     {Icon ? <Icon size={14} strokeWidth={2.1} /> : null}
@@ -201,7 +206,7 @@ function DemoPage() {
                     {typeof count === 'number' ? (
                       <span
                         className={`rounded-full px-1.5 text-[12px] ${
-                          active ? 'bg-white/15 text-white' : 'bg-surface text-mute'
+                          active ? 'bg-on-ink/15 text-on-ink' : 'bg-surface text-mute'
                         }`}
                       >
                         {count}

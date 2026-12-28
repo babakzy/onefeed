@@ -97,7 +97,7 @@ export function CompanyMark({
   return (
     <span
       aria-hidden="true"
-      className="inline-flex shrink-0 items-center justify-center rounded-[6px] bg-ink-soft align-middle text-[12px] font-extrabold text-white"
+      className="inline-flex shrink-0 items-center justify-center rounded-[6px] bg-strong align-middle text-[12px] font-extrabold text-on-strong"
       style={{ width: size, height: size, verticalAlign: 'middle' }}
     >
       {name.slice(0, 1)}

@@ -5,6 +5,7 @@ import {
   FileCode,
   LayoutList,
   Map,
+  Palette,
   Rss,
   Server,
 } from 'lucide-react'
@@ -20,6 +21,7 @@ const icons: Record<string, typeof BookOpen> = {
   feed: LayoutList,
   agents: Bot,
   system: Server,
+  themes: Palette,
   protocol: FileCode,
   plan: Map,
 }

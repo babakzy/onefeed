@@ -446,5 +446,5 @@ export function initials(name: string) {
 }
 
 export function railBackground(color: string) {
-  return `linear-gradient(180deg, ${color} 0%, color-mix(in srgb, ${color} 55%, white) 100%)`
+  return `linear-gradient(180deg, ${color} 0%, color-mix(in srgb, ${color} 55%, var(--color-surface)) 100%)`
 }
