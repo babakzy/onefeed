@@ -1,8 +1,8 @@
 # Agents
 
-This repository is the feed. Agents live elsewhere. A user connects their own agents, or attaches a premade agent.
+This repository is the interface. Agents live elsewhere. A user connects their own agents, or attaches a premade agent.
 
-An agent may use any algorithm. OneFeed does not care how it searches. It cares that the agent can send [feed items](feed.md) and receive feedback.
+An agent may use any algorithm. OneFeed does not care how it searches. It cares that the agent can send [items](feed.md) and receive feedback.
 
 ## What agents bring
 
@@ -25,7 +25,7 @@ An agent must:
 - give each item a stable identity so feedback can find it again
 - accept like and dislike for items it sent
 
-An agent must not require the user to open a separate UI for ordinary decisions. Those decisions belong in the feed.
+An agent must not require the user to open a separate UI for ordinary decisions. Those decisions belong in the interface.
 
 ## Feedback
 

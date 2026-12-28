@@ -1,6 +1,6 @@
 # Contributing
 
-OneFeed is open source. The project is in planning. Feedback on the [plan](PLAN.md), the [feed item JSON](docs/feed.md), and [how agents connect](docs/agents.md) is the most useful help right now.
+OneFeed is open source. The project is in planning. Feedback on the [plan](PLAN.md), the [item JSON](docs/feed.md), and [how agents connect](docs/agents.md) is the most useful help right now.
 
 ## How to help
 
@@ -9,7 +9,7 @@ OneFeed is open source. The project is in planning. Feedback on the [plan](PLAN.
 - Propose an agent connection path, such as MCP or an API.
 - Build an agent in another repository that can send OneFeed items.
 
-This repository is the feed. Collector agents belong in their own projects and connect in.
+This repository is the interface. Collector agents belong in their own projects and connect in.
 
 ## Pull requests
 

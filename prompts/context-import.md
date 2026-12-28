@@ -5,7 +5,7 @@ The user copies this into an AI tool that already knows them, checks the answer,
 OneFeed replaces `{{INTENTION}}` with the user's own words before they copy it.
 
 ```text
-I'm setting up a personal feed that finds opportunities, people, tools and content for me. Help me write my profile, using what you already know about me from our past conversations and your memory.
+I'm setting up a personal interface that finds opportunities, people, tools and content for me. Help me write my profile, using what you already know about me from our past conversations and your memory.
 
 My goal: {{INTENTION}}
 

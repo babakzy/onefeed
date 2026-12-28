@@ -3,7 +3,7 @@ export const author = {
   shortName: 'Babak',
   handle: 'babakzy',
   role: 'Independent software engineer and builder',
-  bio: 'I build products and sometimes lead small teams. OneFeed is an open-source local feed for work that still needs a person.',
+  bio: 'I build products and sometimes lead small teams. OneFeed is an open-source local interface for work that still needs a person.',
   site: 'https://babakzy.com',
   siteLabel: 'babakzy.com',
   email: 'hello@babakzy.com',

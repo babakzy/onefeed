@@ -9,12 +9,12 @@ export const Route = createRootRoute({
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       {
-        title: 'OneFeed — One feed for everything needs human action',
+        title: 'OneFeed — One Interface for everything needs human action',
       },
       {
         name: 'description',
         content:
-          'OneFeed is an open-source local feed. Connect your agents, scroll one stream, and send like or dislike back to the agent that brought each item.',
+          'OneFeed is an open-source local interface. Connect your agents, scroll one stream, and send like or dislike back to the agent that brought each item.',
       },
       { name: 'theme-color', content: '#1b6b4c' },
     ],

@@ -17,7 +17,7 @@ function DocsIndex() {
       <article className="docs-body">
         <h1>Docs</h1>
         <p>
-          OneFeed is the feed. Agents live elsewhere. These pages describe the
+          OneFeed is the interface. Agents live elsewhere. These pages describe the
           card format, how agents connect, and how the local system is meant to
           work.
         </p>
@@ -38,7 +38,7 @@ function DocsIndex() {
           </a>{' '}
           folder. The website itself is a TanStack Start app in{' '}
           <a href="https://github.com/babakzy/onefeed/tree/main/site">site</a>
-          . Try the sample feed on the <Link to="/demo">demo page</Link>.
+          . Try the sample interface on the <Link to="/demo">demo page</Link>.
         </p>
         <p>
           <Link

@@ -6,7 +6,7 @@ labels: agent
 assignees: ""
 ---
 
-**What should this agent bring into the feed?**
+**What should this agent bring into the interface?**
 
 Jobs, people, emails, comments, approvals, learning items, or something else
 

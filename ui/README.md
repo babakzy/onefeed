@@ -1,9 +1,9 @@
 # UI
 
-The local feed: scroll, like, dislike, open, and act.
+The local interface: scroll, like, dislike, open, and act.
 
 **Status:** not started.
 
-The public landing page and docs site live in [`site/`](../site/). This folder is for the local feed.
+The public landing page and docs site live in [`site/`](../site/). This folder is for the local interface.
 
-The feed must render from [`protocol/examples/feed.json`](../protocol/examples/feed.json) using the rules in [docs/feed.md](../docs/feed.md). It talks only to core, and it can run on sample JSON with no core.
+The interface must render from [`protocol/examples/feed.json`](../protocol/examples/feed.json) using the rules in [docs/feed.md](../docs/feed.md). It talks only to core, and it can run on sample JSON with no core.

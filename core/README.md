@@ -1,6 +1,6 @@
 # Core
 
-The local service that stores items, serves the feed, accepts agent connections, and returns like and dislike feedback.
+The local service that stores items, serves the interface, accepts agent connections, and returns like and dislike feedback.
 
 **Status:** not started.
 

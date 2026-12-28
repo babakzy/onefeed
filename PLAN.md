@@ -1,20 +1,20 @@
 # Plan
 
-Build an open-source local feed. A person scrolls one stream to work, learn, or handle anything that needs a human decision. Agents connect to that feed. They do not live in this repository.
+Build an open-source local interface. A person scrolls one stream to work, learn, or handle anything that needs a human decision. Agents connect to that interface. They do not live in this repository.
 
-**Success:** useful decisions per session. The feed should make scrolling productive.
+**Success:** useful decisions per session. The interface should make scrolling productive.
 
 ## Now
 
-1. Agree the [feed item JSON](docs/feed.md).
+1. Agree the [item JSON](docs/feed.md).
 2. Hand-write sample items: jobs, people, emails, comments, approvals.
-3. Build a feed UI that reads those samples, with like and dislike.
+3. Build an interface that reads those samples, with like and dislike.
 
 The UI should run on sample JSON alone.
 
 ## Next
 
-4. Add local core: store items, serve the feed, record like and dislike.
+4. Add local core: store items, serve the interface, record like and dislike.
 5. Define how an external agent connects, for example MCP or an API.
 6. Send like and dislike back to the agent that produced the item.
 7. Document how to run OneFeed locally and attach an agent.
@@ -45,7 +45,7 @@ The UI should run on sample JSON alone.
 ## Rules
 
 - Open source, local first.
-- Agents connect to the feed. This repo is the feed.
+- Agents connect to the interface. This repo is the interface.
 - Like and dislike go back to the agent that sent the item.
 - The user makes the decision. Agents may prepare work.
 - Collected text is untrusted data.

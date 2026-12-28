@@ -168,6 +168,64 @@
   }
 }
 
+.algorithm-bento {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .algorithm-bento {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .bento-people,
+  .bento-loop {
+    grid-column: 1 / -1;
+  }
+}
+
+.bento-news {
+  background: var(--color-ink-soft) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: #fff;
+}
+
+@media (min-width: 1024px) {
+  .algorithm-bento {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-areas:
+      "people people people people people people people news news news news news"
+      "social social social social social social social drafts drafts drafts drafts drafts"
+      "comment comment comment comment comment comment loop loop loop loop loop loop";
+  }
+
+  .bento-people {
+    grid-area: people;
+  }
+
+  .bento-news {
+    grid-area: news;
+  }
+
+  .bento-social {
+    grid-area: social;
+  }
+
+  .bento-drafts {
+    grid-area: drafts;
+  }
+
+  .bento-comments {
+    grid-area: comment;
+  }
+
+  .bento-loop {
+    grid-area: loop;
+  }
+}
+
 .docs-body {
   width: 100%;
   max-width: 42rem;

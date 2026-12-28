@@ -1,6 +1,6 @@
-# Feed
+# Interface
 
-The feed is a list of cards. Each card is rendered from one JSON item.
+The interface is a list of cards. Each card is rendered from one JSON item.
 
 The backend writes the sentence. The frontend does not invent word order. It reads the structured `sentence`, then inserts the matching person or company inline, with image and link.
 
@@ -224,7 +224,7 @@ Company, then person:
 
 Sample files live in [`protocol/examples/`](../protocol/examples/). The JSON Schema is [`protocol/schemas/item.schema.json`](../protocol/schemas/item.schema.json).
 
-## Feed behaviour
+## Interface behaviour
 
 - One column of cards.
 - New items wait behind a "Show N new" button. Cards on screen stay put.
@@ -232,4 +232,4 @@ Sample files live in [`protocol/examples/`](../protocol/examples/). The JSON Sch
 - Like and dislike are feedback for the agent that sent the item.
 - When nothing good is left, say so.
 
-The UI must render a full feed from a JSON array of these items, with no core and no agents.
+The UI must render a full interface from a JSON array of these items, with no core and no agents.

@@ -4,7 +4,7 @@ OneFeed runs on the user's machine.
 
 | Part | Job |
 | --- | --- |
-| **UI** | The feed. Renders [item JSON](feed.md). Like, dislike, open, act. |
+| **UI** | The interface. Renders [item JSON](feed.md). Like, dislike, open, act. |
 | **Core** | Stores items, serves the UI, accepts agent connections, returns feedback. |
 | **Agents** | Outside this repository. They send items and receive like/dislike. See [Agents](agents.md). |
 
@@ -22,7 +22,7 @@ A user clones or installs OneFeed, runs it locally, and connects agents. No host
 
 ## Privacy
 
-- Feed data and feedback stay local by default.
+- Interface data and feedback stay local by default.
 - The user chooses which agents to connect.
 - Nothing is posted or sent in the user's name without approval.
 - The user can export or delete local data, and disconnect an agent.

@@ -8,7 +8,7 @@ export function SiteFooter() {
     <footer className="mt-16 border-t border-line">
       <div className="page flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="m-0 max-w-[20rem] text-[12px] leading-relaxed text-faint">
-          Open source. Runs on your machine. Your agents, your feed, your rules.
+          Open source. Runs on your machine. Your agents, your interface, your rules.
         </p>
         <p className="m-0 flex flex-wrap items-center gap-4 text-[12px] text-mute">
           <Link to="/demo" className="no-underline hover:text-ink">

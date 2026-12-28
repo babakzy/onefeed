@@ -4,7 +4,7 @@ export const docPages = [
     title: 'Getting started',
     file: 'docs/getting-started.md',
   },
-  { slug: 'feed', title: 'Feed', file: 'docs/feed.md' },
+  { slug: 'feed', title: 'Interface', file: 'docs/feed.md' },
   { slug: 'agents', title: 'Agents', file: 'docs/agents.md' },
   { slug: 'system', title: 'System', file: 'docs/system.md' },
   { slug: 'protocol', title: 'Protocol', file: 'protocol/README.md' },

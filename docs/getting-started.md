@@ -1,10 +1,10 @@
 # Getting started
 
-OneFeed is still in planning. There is no installable app yet. The feed item format, sample JSON, and these docs are in the repository.
+OneFeed is still in planning. There is no installable app yet. The item format, sample JSON, and these docs are in the repository.
 
 ## Read first
 
-1. [Feed](feed.md): how a card is drawn from one JSON item
+1. [Interface](feed.md): how a card is drawn from one JSON item
 2. [Agents](agents.md): what an outside agent must send and receive
 3. [System](system.md): UI, core, and privacy
 4. [Plan](../PLAN.md): what to build first
@@ -13,7 +13,7 @@ OneFeed is still in planning. There is no installable app yet. The feed item for
 
 Sample items live in [`protocol/examples/`](../protocol/examples/). The schema is [`protocol/schemas/item.schema.json`](../protocol/schemas/item.schema.json).
 
-A feed UI can render those files with no core and no agents.
+An interface can render those files with no core and no agents.
 
 ## Run this website
 
@@ -25,7 +25,7 @@ pnpm install
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The sample feed is at [http://localhost:3000/demo](http://localhost:3000/demo).
+Open [http://localhost:3000](http://localhost:3000). The sample interface is at [http://localhost:3000/demo](http://localhost:3000/demo).
 
 ## Connect an agent
 

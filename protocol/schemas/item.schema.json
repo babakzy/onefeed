@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://onefeed.local/schemas/item.schema.json",
-  "title": "Feed item",
+  "title": "Interface item",
   "type": "object",
   "additionalProperties": true,
   "required": [

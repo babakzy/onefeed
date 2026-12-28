@@ -1,4 +1,4 @@
-import feed from '../../../protocol/examples/feed.json'
+import items from '../../../protocol/examples/feed.json'
 
 export type SentencePart =
   | { type: 'text'; value: string }
@@ -17,7 +17,7 @@ export type Company = {
   url: string | null
 }
 
-export type FeedItem = {
+export type InterfaceItem = {
   id?: string
   sourceUrl: string
   sourceName: string
@@ -39,7 +39,7 @@ export type DemoTab =
   | 'people'
   | 'marketing'
 
-export type DemoItem = FeedItem & {
+export type DemoItem = InterfaceItem & {
   tab: Exclude<DemoTab, 'all'>
   agent: string
   time: string
@@ -50,7 +50,7 @@ export type DemoItem = FeedItem & {
   mediaLabel?: string
 }
 
-export const sampleFeed = feed as FeedItem[]
+export const sampleItems = items as InterfaceItem[]
 
 export const demoTabs: {
   id: DemoTab
@@ -116,7 +116,7 @@ const companies = {
   },
 } as const
 
-export const demoFeed: DemoItem[] = [
+export const demoItems: DemoItem[] = [
   {
     id: 'itm_01',
     tab: 'jobs',
@@ -221,7 +221,7 @@ export const demoFeed: DemoItem[] = [
       { type: 'text', value: ' posted a 12-minute critique of dashboard empty states' },
     ],
     content:
-      'A short walkthrough of empty states that still ask the user to decide. Useful if you are rewriting a feed.',
+      'A short walkthrough of empty states that still ask the user to decide. Useful if you are rewriting an interface.',
     media: 'video',
     mediaLabel: '12:48',
     agent: 'Growth Agent',
@@ -321,7 +321,7 @@ export const demoFeed: DemoItem[] = [
     company: companies.paper,
     sentence: [
       { type: 'company' },
-      { type: 'text', value: ' added a faster way to review feed cards with a client' },
+      { type: 'text', value: ' added a faster way to review interface cards with a client' },
     ],
     content: null,
     summary: 'Worth a look if you share work-in-progress screens every week.',

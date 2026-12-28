@@ -12,4 +12,4 @@
 - [ ] Related docs updated
 - [ ] Tests added or not needed
 - [ ] No secrets, personal data or copied content
-- [ ] If this changes the agent contract: items still match the feed schema, and like/dislike can still reach the agent
+- [ ] If this changes the agent contract: items still match the item schema, and like/dislike can still reach the agent

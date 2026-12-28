@@ -11,7 +11,7 @@ import {
   railBackground,
   type Company,
   type DemoItem,
-  type FeedItem,
+  type InterfaceItem,
   type Person,
 } from '../lib/feed'
 import { Avatar, CompanyMark, IconButton } from './ui'
@@ -64,13 +64,13 @@ function CompanyName({ company }: { company: Company }) {
   return <span className="inline-flex items-center gap-1.5 align-middle whitespace-nowrap">{inner}</span>
 }
 
-export function FeedCard({
+export function InterfaceCard({
   item,
   saved = false,
   onSave,
   onDone,
 }: {
-  item: FeedItem | DemoItem
+  item: InterfaceItem | DemoItem
   saved?: boolean
   onSave?: () => void
   onDone?: () => void

@@ -3,7 +3,7 @@
 Read in this order:
 
 1. [Getting started](getting-started.md): current status, sample JSON, and how to run the website
-2. [Feed](feed.md): card layout and the item JSON the UI renders
+2. [Interface](feed.md): card layout and the item JSON the UI renders
 3. [Agents](agents.md): how outside agents connect and receive feedback
 4. [System](system.md): local UI, core, privacy
 

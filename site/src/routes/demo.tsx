@@ -14,10 +14,10 @@ import {
 } from 'lucide-react'
 import { useMemo, useState } from 'react'
 
-import { FeedCard } from '../components/FeedCard'
+import { InterfaceCard } from '../components/InterfaceCard'
 import { Logo } from '../components/Logo'
 import { author } from '../lib/author'
-import { demoFeed, demoTabs, type DemoTab } from '../lib/feed'
+import { demoItems, demoTabs, type DemoTab } from '../lib/feed'
 
 export const Route = createFileRoute('/demo')({
   component: DemoPage,
@@ -27,7 +27,7 @@ export const Route = createFileRoute('/demo')({
 })
 
 const navItems = [
-  { id: 'feed', label: 'Feed', icon: Rss },
+  { id: 'interface', label: 'Interface', icon: Rss },
   { id: 'saved', label: 'Saved', icon: Bookmark },
   { id: 'done', label: 'Done', icon: CheckCircle2 },
   { id: 'agents', label: 'Agents', icon: Bot },
@@ -43,13 +43,13 @@ const tabIcons = {
 
 function DemoPage() {
   const [tab, setTab] = useState<DemoTab>('all')
-  const [view, setView] = useState<(typeof navItems)[number]['id']>('feed')
+  const [view, setView] = useState<(typeof navItems)[number]['id']>('interface')
   const [doneIds, setDoneIds] = useState<string[]>([])
   const [savedIds, setSavedIds] = useState<string[]>([])
   const [showNew, setShowNew] = useState(false)
 
   const visible = useMemo(() => {
-    const filtered = demoFeed.filter((item) => {
+    const filtered = demoItems.filter((item) => {
       const id = item.id ?? item.sourceUrl
       if (view === 'done') return doneIds.includes(id)
       if (doneIds.includes(id)) return false
@@ -58,7 +58,7 @@ function DemoPage() {
       return true
     })
 
-    if (view === 'feed' && !showNew) {
+    if (view === 'interface' && !showNew) {
       return filtered.slice(0, 5)
     }
 
@@ -66,7 +66,7 @@ function DemoPage() {
   }, [doneIds, savedIds, showNew, tab, view])
 
   const counts = useMemo(() => {
-    const open = demoFeed.filter((item) => !doneIds.includes(item.id ?? item.sourceUrl))
+    const open = demoItems.filter((item) => !doneIds.includes(item.id ?? item.sourceUrl))
     return {
       jobs: open.filter((item) => item.tab === 'jobs').length,
       collaboration: open.filter((item) => item.tab === 'collaboration').length,
@@ -124,7 +124,7 @@ function DemoPage() {
               </Link>
             </nav>
             <p className="mt-4 mb-0 rounded-full bg-leaf px-4 py-3 text-center text-[14px] font-semibold text-white">
-              Sample feed
+              Sample interface
             </p>
           </div>
           <a
@@ -166,7 +166,7 @@ function DemoPage() {
             </a>
           </div>
 
-          {view === 'feed' ? (
+          {view === 'interface' ? (
             <div className="flex gap-1.5 overflow-x-auto border-b border-line px-4 py-3.5 md:flex-wrap md:px-5">
               {demoTabs.map((item) => {
                 const count =
@@ -207,7 +207,7 @@ function DemoPage() {
             </div>
           )}
 
-          {view === 'feed' && !showNew && tab === 'all' ? (
+          {view === 'interface' && !showNew && tab === 'all' ? (
             <button
               type="button"
               onClick={() => setShowNew(true)}
@@ -221,7 +221,7 @@ function DemoPage() {
             <div className="px-6 py-8">
               <p className="mt-0 mb-4 text-[15px] text-mute">
                 This demo uses sample agents. In the real app, you connect your
-                own agents and they publish into this feed.
+                own agents and they publish into this interface.
               </p>
               <ul className="m-0 list-none p-0">
                 {['Job Seeker Agent', 'People Scout Agent', 'Inbox Agent', 'Growth Agent', 'Collab Finder'].map(
@@ -245,7 +245,7 @@ function DemoPage() {
               <p className="mt-0 mb-2 text-[16px] font-semibold">Nothing here yet.</p>
               <p className="m-0 text-[14px] text-mute">
                 {view === 'saved'
-                  ? 'Save a card from the feed to keep it here.'
+                  ? 'Save a card from the interface to keep it here.'
                   : view === 'done'
                     ? 'Mark a card done and it will land here.'
                     : 'No cards in this tab.'}
@@ -256,7 +256,7 @@ function DemoPage() {
               {visible.map((item) => {
                 const id = item.id ?? item.sourceUrl
                 return (
-                  <FeedCard
+                  <InterfaceCard
                     key={id}
                     item={item}
                     saved={savedIds.includes(id)}
@@ -275,7 +275,7 @@ function DemoPage() {
                   />
                 )
               })}
-              {view === 'feed' && (showNew || tab !== 'all') ? (
+              {view === 'interface' && (showNew || tab !== 'all') ? (
                 <div className="px-6 py-10 text-center">
                   <p className="mt-0 mb-1 text-[16px] font-semibold">You're caught up.</p>
                   <p className="m-0 text-[13px] text-faint">
