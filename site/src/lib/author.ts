@@ -1,3 +1,5 @@
+import { assetUrl } from './assets'
+
 export const author = {
   name: 'Babak Sadeghzadeh',
   shortName: 'Babak',
@@ -9,8 +11,8 @@ export const author = {
   email: 'hello@babakzy.com',
   github: 'https://github.com/babakzy',
   linkedin: 'https://www.linkedin.com/in/babakzy/',
-  photo: '/images/babak-profile.jpg',
-  logo: '/logos/babakzy.svg',
+  photo: assetUrl('/images/babak-profile.jpg'),
+  logo: assetUrl('/logos/babakzy.svg'),
 } as const
 
 export const repo = {

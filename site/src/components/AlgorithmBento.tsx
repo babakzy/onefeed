@@ -1,22 +1,23 @@
 import type { ReactNode } from 'react'
 
+import { assetUrl } from '../lib/assets'
 import { Avatar, CompanyMark } from './ui'
 
 const maya = {
   name: 'Maya Okafor',
-  src: '/images/people/maya-okafor.jpg',
+  src: assetUrl('/images/people/maya-okafor.jpg'),
 }
 const daniel = {
   name: 'Daniel Reyes',
-  src: '/images/people/daniel-reyes.jpg',
+  src: assetUrl('/images/people/daniel-reyes.jpg'),
 }
 const brightwave = {
   name: 'Brightwave',
-  src: '/logos/didon.svg',
+  src: assetUrl('/logos/didon.svg'),
 }
 const northwind = {
   name: 'Northwind',
-  src: '/logos/linkvoices.png',
+  src: assetUrl('/logos/linkvoices.png'),
 }
 
 const socialPills = [
