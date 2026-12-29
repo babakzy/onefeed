@@ -9,14 +9,14 @@ import { ThemeToggle } from './ThemeToggle'
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-20 border-b border-line/80 bg-paper/85 backdrop-blur-md">
-      <div className="page flex items-center justify-between gap-4 py-3">
+      <div className="page flex flex-wrap items-center justify-between gap-x-2 gap-y-1 sm:gap-4 py-3">
         <Logo />
         <nav className="flex items-center gap-0.5 text-[14px] font-semibold">
           <Link to="/demo" className="nav-link">
             Demo
           </Link>
           <Link to="/docs" className="nav-link">
-            <BookOpen size={15} strokeWidth={2.2} />
+            <BookOpen className="hidden sm:block" size={15} strokeWidth={2.2} />
             Docs
           </Link>
           <ThemeToggle />
