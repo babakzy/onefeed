@@ -33,6 +33,7 @@ function docsPlugin() {
           { slug: 'feed', title: 'Interface', file: 'docs/feed.md' },
           { slug: 'agents', title: 'Agents', file: 'docs/agents.md' },
           { slug: 'system', title: 'System', file: 'docs/system.md' },
+          { slug: 'themes', title: 'Themes', file: 'docs/themes.md' },
           { slug: 'protocol', title: 'Protocol', file: 'protocol/README.md' },
           { slug: 'plan', title: 'Plan', file: 'PLAN.md' },
         ]
@@ -45,6 +46,7 @@ function docsPlugin() {
           'docs/feed.md': '/docs/feed',
           'docs/agents.md': '/docs/agents',
           'docs/system.md': '/docs/system',
+          'docs/themes.md': '/docs/themes',
           'protocol/README.md': '/docs/protocol',
           'PLAN.md': '/docs/plan',
         }

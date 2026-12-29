@@ -35,9 +35,9 @@ const socialPills = [
 
 const pillClass = {
   leaf: 'bg-leaf-soft text-leaf',
-  ink: 'bg-ink text-white',
-  wash: 'bg-white text-ink ring-1 ring-line',
-  soft: 'bg-[#f3edd4] text-ink-soft',
+  ink: 'bg-ink text-on-ink',
+  wash: 'bg-surface text-ink ring-1 ring-line',
+  soft: 'bg-warm text-ink-soft',
 } as const
 
 const news = [
@@ -80,12 +80,12 @@ function CardHeading({
   return (
     <header className="shrink-0 px-5 pt-5 pb-3">
       <h3
-        className={`m-0 text-[1.05rem] font-semibold tracking-[-0.03em] ${light ? 'text-white' : 'text-ink'}`}
+        className={`m-0 text-[1.05rem] font-semibold tracking-[-0.03em] ${light ? 'text-on-strong' : 'text-ink'}`}
       >
         {title}
       </h3>
       {kicker ? (
-        <p className={`mt-1 mb-0 text-[13px] leading-snug ${light ? 'text-white/70' : 'text-mute'}`}>
+        <p className={`mt-1 mb-0 text-[13px] leading-snug ${light ? 'text-on-strong/70' : 'text-mute'}`}>
           {kicker}
         </p>
       ) : null}
@@ -135,7 +135,7 @@ export function AlgorithmBento() {
           kicker="Companies too. Same stream, same decision."
         />
         <div className="flex flex-1 flex-col justify-end px-5 pb-5">
-          <div className="overflow-hidden rounded-[16px] bg-white ring-1 ring-line">
+          <div className="overflow-hidden rounded-[16px] bg-surface ring-1 ring-line">
             <div className="border-b border-line px-4 py-3.5">
               <FeedLine action="Outreach">
                 <CompanyChip {...brightwave} />
@@ -165,18 +165,18 @@ export function AlgorithmBento() {
         </div>
       </BentoCard>
 
-      <BentoCard className="bento-news border-0 bg-ink-soft shadow-none">
+      <BentoCard className="bento-news border-0 bg-strong shadow-none">
         <CardHeading title="News articles" kicker="What your algorithm wants you to read." light />
         <div className="flex flex-1 flex-col justify-end gap-2 px-5 pb-5">
           {news.map((item) => (
             <div
               key={item.title}
-              className="rounded-[14px] bg-white/10 px-3.5 py-3 ring-1 ring-white/10"
+              className="rounded-[14px] bg-on-strong/10 px-3.5 py-3 ring-1 ring-on-strong/10"
             >
-              <p className="m-0 text-[11px] font-semibold tracking-[0.08em] text-white/50 uppercase">
+              <p className="m-0 text-[11px] font-semibold tracking-[0.08em] text-on-strong/70 uppercase">
                 {item.source}
               </p>
-              <p className="mt-1 mb-0 text-[14px] leading-snug font-medium text-white">
+              <p className="mt-1 mb-0 text-[14px] leading-snug font-medium text-on-strong">
                 {item.title}
               </p>
             </div>
@@ -244,10 +244,10 @@ export function AlgorithmBento() {
               <div className="h-2 w-[64%] rounded-full bg-line" />
             </div>
             <div className="mt-4 flex gap-2">
-              <span className="rounded-full bg-leaf px-3 py-1.5 text-[12px] font-semibold text-white">
+              <span className="rounded-full bg-leaf px-3 py-1.5 text-[12px] font-semibold text-on-leaf">
                 Approve
               </span>
-              <span className="rounded-full bg-white px-3 py-1.5 text-[12px] font-semibold text-ink ring-1 ring-line">
+              <span className="rounded-full bg-surface px-3 py-1.5 text-[12px] font-semibold text-ink ring-1 ring-line">
                 Request changes
               </span>
             </div>
@@ -261,7 +261,7 @@ export function AlgorithmBento() {
           kicker="Someone asked. Your algorithm brought it here."
         />
         <div className="flex flex-1 items-end px-5 pb-5">
-          <div className="w-full rounded-[16px] bg-white px-4 py-4 ring-1 ring-line">
+          <div className="w-full rounded-[16px] bg-surface px-4 py-4 ring-1 ring-line">
             <div className="mb-2 flex items-center gap-2">
               <Avatar src={daniel.src} name={daniel.name} size={32} />
               <div>
@@ -295,10 +295,16 @@ export function AlgorithmBento() {
               <li
                 key={item.n}
                 className={`flex items-center gap-3 rounded-full px-3.5 py-2.5 text-[14px] font-semibold ${
-                  item.n === 2 ? 'bg-[#f3e38a] text-ink' : 'bg-wash text-mute'
+                  item.n === 2 ? 'bg-highlight text-ink' : 'bg-wash text-mute'
                 }`}
               >
-                <span className="w-4 text-[13px] text-faint">{item.n}</span>
+                <span
+                  className={`w-4 text-[13px] ${
+                    item.n === 2 ? 'text-ink' : 'text-mute'
+                  }`}
+                >
+                  {item.n}
+                </span>
                 {item.label}
               </li>
             ))}

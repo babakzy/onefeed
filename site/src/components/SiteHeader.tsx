@@ -4,6 +4,7 @@ import { BookOpen } from 'lucide-react'
 import { repo } from '../lib/author'
 import { GithubIcon } from './BrandIcons'
 import { Logo } from './Logo'
+import { ThemeToggle } from './ThemeToggle'
 
 export function SiteHeader() {
   return (
@@ -18,6 +19,7 @@ export function SiteHeader() {
             <BookOpen size={15} strokeWidth={2.2} />
             Docs
           </Link>
+          <ThemeToggle />
           <a
             href={repo.github}
             className="btn btn-dark ml-1.5 px-3.5 py-2"
