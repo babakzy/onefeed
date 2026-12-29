@@ -18,6 +18,6 @@ Your own agent, a premade agent, or a new external project
 
 MCP, API, or another path
 
-**What like and dislike should teach it**
+**What decision the user makes, and what the agent should do with it**
 
 **Do you want to build it?**

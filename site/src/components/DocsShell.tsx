@@ -21,6 +21,7 @@ const icons: Record<string, typeof BookOpen> = {
   feed: LayoutList,
   agents: Bot,
   system: Server,
+  core: Server,
   themes: Palette,
   protocol: FileCode,
   plan: Map,

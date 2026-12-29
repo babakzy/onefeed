@@ -16,6 +16,7 @@ Notable changes are listed here, following [Keep a Changelog](https://keepachang
 ### Changed
 
 - Slogan and product copy: One Interface for everything needs human action.
+- Docs now describe tasks, decisions, and local core. Like and dislike moved to a later optional phase.
 - `/demo` renders its cards from `protocol/examples/feed.json`
 - Cards show initials when an avatar or logo is missing or does not load
 - Sample items use Babak Sadeghzadeh, babakzy.com, Didon, and LinkVoices

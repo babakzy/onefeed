@@ -1,8 +1,10 @@
 # Interface
 
-The interface is a list of cards. Each card is rendered from one JSON item.
+The interface is a list of cards. Each card is one task that needs a human.
 
 The backend writes the sentence. The frontend does not invent word order. It reads the structured `sentence`, then inserts the matching person or company inline, with image and link.
+
+The UI uses `kind` to know which controls to show. `action` is the label on the card.
 
 ## Card layout
 
@@ -10,6 +12,7 @@ The backend writes the sentence. The frontend does not invent word order. It rea
 [favicon] Source · Action
 structured sentence, with people and companies inline
 content, if present
+controls for this kind of task
 ```
 
 Examples the UI can draw from JSON:
@@ -58,12 +61,14 @@ Other rules:
 - If a `person` part points to an index that is not in `people`, skip that part. Do not fail the card.
 - The card opens `sourceUrl`, except when the user clicks a person or company link.
 
-## Item JSON
+## Task JSON
 
-Every item has these fields:
+Every task has the card fields below. Agents that connect to core must also send `id` and `kind`.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
+| `id` | string | Stable identity. Required when an agent sends the task to core. |
+| `kind` | string | What the human is asked to do. See kinds below. |
 | `sourceUrl` | string | Link to the original |
 | `sourceName` | string | Display name, such as `Upwork` |
 | `sourceFaviconUrl` | string | Source icon |
@@ -73,12 +78,28 @@ Every item has these fields:
 | `company` | object or `null` | Company the sentence may mention. Use `null` when none. |
 | `sentence` | array | Ordered parts: text, person, company |
 | `content` | string or `null` | Body text, such as a post |
+| `draft` | string or `null` | Optional text the agent prepared. The user can edit it. |
+| `choices` | array or `null` | Optional options for `kind: "choose"`. |
 
-Optional: `id`, `publishedAt`.
+Optional: `publishedAt`.
 
 `people` and `company` hold the facts: name, image, link. `sentence` decides where those facts appear in the line.
 
 A `person` part must use an index that exists in `people`. A `company` part may appear only when `company` is not `null`. The same person or company may appear more than once.
+
+Sample JSON used only to draw cards may omit `kind`. The UI then treats the card as `open`.
+
+### Kinds
+
+| `kind` | Human does | UI shows |
+| --- | --- | --- |
+| `open` | Handle it at the source | Open |
+| `reply` | Write or edit a reply | Text box, and `draft` if present |
+| `approve` | Accept or reject a draft | Approve and reject |
+| `choose` | Pick one prepared option | Choice buttons from `choices` |
+| `confirm` | Mark the work done | Done |
+
+`action` stays free text for display. `kind` is the closed set the UI knows how to act on.
 
 ### `people[]`
 
@@ -104,6 +125,13 @@ A `person` part must use an index that exists in `people`. A `company` part may 
 | `value` | string | `text` |
 | `index` | number | `person` |
 
+### `choices[]`
+
+| Field | Type |
+| --- | --- |
+| `id` | string |
+| `label` | string |
+
 ## Examples
 
 Company:
@@ -111,6 +139,7 @@ Company:
 ```json
 {
   "id": "itm_01",
+  "kind": "approve",
   "sourceUrl": "https://didon.app",
   "sourceName": "Didon",
   "sourceFaviconUrl": "https://didon.app/favicon.ico",
@@ -127,6 +156,8 @@ Company:
     { "type": "text", "value": " needs a review of the work journal onboarding" }
   ],
   "content": null,
+  "draft": null,
+  "choices": null,
   "publishedAt": "2026-12-24T08:10:00Z"
 }
 ```
@@ -136,6 +167,7 @@ Person:
 ```json
 {
   "id": "itm_02",
+  "kind": "open",
   "sourceUrl": "https://babakzy.com",
   "sourceName": "babakzy.com",
   "sourceFaviconUrl": "https://babakzy.com/favicon.ico",
@@ -154,6 +186,8 @@ Person:
     { "type": "text", "value": " asked for notes on the OneFeed card format" }
   ],
   "content": "The sample interface should read one JSON file. The cards should show a person, a company, and the sentence in that order.",
+  "draft": null,
+  "choices": null,
   "publishedAt": "2026-12-25T14:02:00Z"
 }
 ```
@@ -163,6 +197,7 @@ Person, then company:
 ```json
 {
   "id": "itm_03",
+  "kind": "open",
   "sourceUrl": "https://babakzy.com",
   "sourceName": "babakzy.com",
   "sourceFaviconUrl": "https://babakzy.com/favicon.ico",
@@ -187,6 +222,8 @@ Person, then company:
     { "type": "text", "value": " shared a build update for the time tracker" }
   ],
   "content": null,
+  "draft": null,
+  "choices": null,
   "publishedAt": "2026-12-26T09:15:00Z"
 }
 ```
@@ -196,6 +233,7 @@ Company, then person:
 ```json
 {
   "id": "itm_04",
+  "kind": "reply",
   "sourceUrl": "https://linkvoices.com",
   "sourceName": "LinkVoices",
   "sourceFaviconUrl": "https://linkvoices.com/favicon.ico",
@@ -220,18 +258,51 @@ Company, then person:
     { "type": "text", "value": " asked whether the invoice copy is ready" }
   ],
   "content": null,
+  "draft": "The invoice copy is ready. I attached it here.",
+  "choices": null,
   "publishedAt": "2026-12-26T11:40:00Z"
 }
 ```
 
-Sample files live in [`protocol/examples/`](../protocol/examples/). The JSON Schema is [`protocol/schemas/item.schema.json`](../protocol/schemas/item.schema.json).
+Current sample files in [`protocol/examples/`](../protocol/examples/) still show the card fields. The JSON Schema is [`protocol/schemas/item.schema.json`](../protocol/schemas/item.schema.json). Core will require `id` and `kind` when agents connect. Until the schema is updated, extra fields such as `kind` and `draft` may be stored with the card.
+
+## Decision JSON
+
+When the user acts, the UI sends a decision to core. Core records it and delivers it to the agent that sent the task.
+
+```json
+{
+  "itemId": "itm_04",
+  "kind": "reply",
+  "result": { "text": "The invoice copy is ready. I attached it here." },
+  "at": "2026-12-29T07:20:00Z"
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `itemId` | The task `id` |
+| `kind` | The task kind |
+| `result` | What the user did. Shape depends on `kind`. |
+| `at` | When the user decided |
+
+| `kind` | `result` |
+| --- | --- |
+| `open` | `{ "opened": true }` |
+| `reply` | `{ "text": "..." }` |
+| `approve` | `{ "approved": true }` or `{ "approved": false }` |
+| `choose` | `{ "choiceId": "..." }` |
+| `confirm` | `{ "done": true }` |
+
+Skip is also a decision: `{ "skipped": true }`. Save is local. It does not go to the agent unless a later version says so.
 
 ## Interface behaviour
 
-- One column of cards.
-- New items wait behind a "Show N new" button. Cards on screen stay put.
-- Like, dislike, save, and open are always available.
-- Like and dislike are feedback for the agent that sent the item.
-- When nothing good is left, say so.
+- One column of cards. Each card is a task that still needs a human.
+- New tasks wait behind a "Show N new" button. Cards on screen stay put.
+- Save, open, skip, and the controls for that `kind` are available.
+- A decision goes back to the agent that sent the task.
+- A draft stays on the card until the user confirms it.
+- When nothing is left to act on, say so.
 
-The UI must render a full interface from a JSON array of these items, with no core and no agents.
+The UI must render a full interface from a JSON array of card items, with no core and no agents.

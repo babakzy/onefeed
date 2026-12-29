@@ -16,7 +16,7 @@ Maintainers: enable private vulnerability reporting in the repository settings b
 - Another website reaching the local page or API
 - Collected content running code or steering an AI agent
 - An agent exceeding its declared permissions
-- A doer acting without a valid approval
+- An agent acting without a valid user approval
 
 See [System](docs/system.md) for the privacy rules.
 

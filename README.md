@@ -2,11 +2,11 @@
 
 **One Interface for everything needs human action.**
 
-People already scroll. OneFeed turns that habit into work. Instead of opening a different agent UI for every algorithm, you connect your agents to one local interface, or use a premade agent. Jobs, people, emails, comments, reviews, and other items that need a human land in the same stream. You scroll, decide, like, or dislike. The agents learn what to bring next.
+People already scroll. OneFeed turns that habit into work. Instead of opening a different agent UI for every algorithm, you connect your agents to one local interface, or use a premade agent. Jobs, people, emails, comments, reviews, and other tasks that need a human land in the same stream. You scroll and decide. The decision goes back to the agent that brought the task.
 
 OneFeed is open source. You run it on your machine and connect the agents you choose.
 
-> **Status: planning.** There is no local interface yet. The item format and docs are in this repository. A landing page and docs site live in [`site/`](site/). The next product step is an interface that renders cards from sample JSON.
+> **Status: planning.** There is no local interface yet. The task format and docs are in this repository. A landing page and docs site live in [`site/`](site/). The next product step is an interface that renders cards from sample JSON.
 
 ## Why OneFeed
 
@@ -14,24 +14,24 @@ Agent tools usually give each agent its own chat, inbox, or dashboard. That spli
 
 - You scroll **one** interface to work, learn, hire, reply, or review.
 - Agents with different algorithms can all publish into that interface.
-- Cards are things that need a human: approve a draft, answer an email, comment on a post, apply to a job, follow a person.
-- Like and dislike go back to the agent that brought the item, so the next batch is closer to what you want.
+- Cards are tasks that need a human: approve a draft, answer an email, comment on a post, apply to a job, follow a person.
+- The decision goes back to the agent that brought the task, so it can continue the work.
 
 Scrolling stays easy. The outcome is decisions, replies, and finished work.
 
 ## How it works
 
 ```
-Your agents  ──items──▶  OneFeed (local)  ──cards──▶  You
+Your agents  ──tasks──▶  OneFeed (local)  ──cards──▶  You
      ▲                      │
-     └──── like / dislike ──┘
+     └──── decision ────────┘
 ```
 
 1. Run OneFeed locally.
 2. Connect your own agents, or use a premade agent. Agents live outside this repository. They can connect through MCP, an API, or another adapter.
-3. Agents send items in the shared [item JSON](docs/feed.md).
+3. Agents send tasks in the shared [task JSON](docs/feed.md).
 4. You scroll the interface and act on each card.
-5. Like and dislike are sent back to that agent, so it can bring more related jobs, people, posts, or tasks next time.
+5. The decision is sent back to that agent.
 
 This repository is the interface: UI, local core, and the protocol agents use to connect. It is not a collection of collector agents.
 
@@ -60,7 +60,7 @@ LinkVoices · Reply
 [LinkVoices logo] LinkVoices's [avatar] Babak Sadeghzadeh asked whether the invoice copy is ready
 ```
 
-See [docs/feed.md](docs/feed.md) for the JSON and rendering rules.
+See [docs/feed.md](docs/feed.md) for the JSON, kinds, and rendering rules.
 
 ## What can appear in the interface
 
@@ -72,11 +72,11 @@ Anything that needs a human decision, for example:
 - Drafts waiting for approval
 - Learning items: a paper, a lesson, a question to answer
 
-The agent chooses the source and the algorithm. OneFeed shows the item and records what you did.
+The agent chooses the source and the algorithm. OneFeed shows the task and records what you did.
 
 ## Run locally
 
-OneFeed is meant to run on your machine. Your interface, feedback, and connected agents stay under your control.
+OneFeed is meant to run on your machine. Your interface, decisions, and connected agents stay under your control.
 
 The local interface is not ready yet. Until then, the contract is the JSON in [`protocol/`](protocol/).
 
@@ -94,23 +94,27 @@ Open [http://localhost:3000](http://localhost:3000). Docs are at [http://localho
 
 An agent can be yours or a premade one. It needs to:
 
-1. Send items that match the [item schema](protocol/schemas/item.schema.json).
-2. Receive like and dislike feedback for the items it sent.
+1. Send tasks that match the card rules in [docs/feed.md](docs/feed.md), with a stable `id` and a `kind`.
+2. Receive decisions for the tasks it sent.
 3. Connect through a supported channel such as MCP or an API. The transport will be documented before the first release.
 
 Details: [docs/agents.md](docs/agents.md).
 
-## Feedback
+## Decisions
 
-Every card can be liked or disliked. That signal belongs to the agent that produced the item. Over time, agents that listen bring more of what you act on, and less of what you reject.
+Every card is a task. When you reply, approve, choose, open, confirm, or skip, OneFeed records that decision and delivers it to the agent that produced the task.
+
+A draft stays on the card until you confirm it. Nothing is sent in your name without that approval.
 
 OneFeed stores this locally. You can inspect it, and you can disconnect an agent.
+
+Like and dislike are not part of the first interface. They may come later as optional preference signals. See [PLAN.md](PLAN.md).
 
 ## Repository layout
 
 | Path | Purpose |
 | --- | --- |
-| [`docs/`](docs/README.md) | Interface format, agents, and system notes |
+| [`docs/`](docs/README.md) | Interface format, agents, core, and system notes |
 | [`protocol/`](protocol/README.md) | Item schema and sample JSON |
 | [`site/`](site/README.md) | Landing page and docs website |
 | [`ui/`](ui/README.md) | Local interface |
@@ -119,7 +123,7 @@ OneFeed stores this locally. You can inspect it, and you can disconnect an agent
 
 ## Contributing
 
-This project is in planning. Feedback on the idea, the card format, and the agent connection model is useful now. See [CONTRIBUTING.md](CONTRIBUTING.md).
+This project is in planning. Feedback on the idea, the task format, and the agent connection model is useful now. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Security
 

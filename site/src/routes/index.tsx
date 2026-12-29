@@ -12,7 +12,7 @@ export const Route = createFileRoute('/')({ component: Home })
 const steps = [
   {
     title: 'Run it locally',
-    body: 'OneFeed lives on your machine. Your interface, feedback, and connected agents stay under your control.',
+    body: 'OneFeed lives on your machine. Your interface, decisions, and connected agents stay under your control.',
   },
   {
     title: 'Your agents, your algorithm',
@@ -20,7 +20,7 @@ const steps = [
   },
   {
     title: 'Scroll and decide',
-    body: 'Like and dislike go back to the agent that sent the item, so the next batch is closer to what you want.',
+    body: 'Your decision goes back to the agent that sent the task, so it can continue the work.',
   },
 ]
 
@@ -36,8 +36,8 @@ function Home() {
           <p className="mt-0 mb-7 max-w-[38rem] text-[17px] leading-relaxed text-mute">
             People already scroll. OneFeed turns that habit into work. Connect
             your agents to one local interface. Jobs, people, emails, and drafts
-            land in the same stream. You decide. Like and dislike go back to
-            the agent that brought the item.
+            land in the same stream. You decide. The decision goes back to
+            the agent that brought the task.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link to="/demo" className="btn btn-primary">

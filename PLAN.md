@@ -6,24 +6,24 @@ Build an open-source local interface. A person scrolls one stream to work, learn
 
 ## Now
 
-1. Agree the [item JSON](docs/feed.md).
-2. Hand-write sample items: jobs, people, emails, comments, approvals.
-3. Build an interface that reads those samples, with like and dislike.
+1. Agree the [task JSON](docs/feed.md): card fields, `id`, `kind`, optional draft and choices.
+2. Hand-write sample tasks: jobs, people, emails, comments, approvals.
+3. Build an interface that reads those samples, and lets the user act, save, open, or skip.
 
 The UI should run on sample JSON alone.
 
 ## Next
 
-4. Add local core: store items, serve the interface, record like and dislike.
-5. Define how an external agent connects, for example MCP or an API.
-6. Send like and dislike back to the agent that produced the item.
+4. Add local core: store tasks, serve the interface, record decisions. See [docs/core.md](docs/core.md).
+5. Define how an external agent connects. Prefer a local HTTP API, with MCP as an adapter over the same actions.
+6. Send each decision back to the agent that produced the task.
 7. Document how to run OneFeed locally and attach an agent.
 
 ## Later
 
 - Premade agents that users can attach
-- Acting from a card: reply, comment, approve
 - Richer ranking from behaviour
+- Optional like and dislike, as preference signals for the agent. They do not finish a task.
 
 ## Out of scope for this repository
 
@@ -36,9 +36,9 @@ The UI should run on sample JSON alone.
 
 | Decision | Suggested default |
 | --- | --- |
-| Stack for core and UI | Easy local install. The public site uses TanStack Start. |
+| Stack for core and UI | Easy local install. Node, TypeScript, and SQLite. The public site uses TanStack Start. |
 | Local storage | Single-user, zero setup, easy export |
-| Agent transport | MCP, local API, or both |
+| Agent transport | Local HTTP API first. MCP as an adapter over the same actions. |
 | AI model | Optional. User brings a key or a local model. |
 | License | Apache-2.0 |
 
@@ -46,6 +46,7 @@ The UI should run on sample JSON alone.
 
 - Open source, local first.
 - Agents connect to the interface. This repo is the interface.
-- Like and dislike go back to the agent that sent the item.
+- Decisions go back to the agent that sent the task.
 - The user makes the decision. Agents may prepare work.
+- A draft is sent only after the user confirms it.
 - Collected text is untrusted data.

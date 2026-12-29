@@ -20,7 +20,7 @@ function DocsIndex() {
         <h1>Docs</h1>
         <p>
           OneFeed is the interface. Agents live elsewhere. These pages describe the
-          card format, how agents connect, and how the local system is meant to
+          task format, how agents connect, and how the local system is meant to
           work.
         </p>
         <p>Read in this order:</p>
