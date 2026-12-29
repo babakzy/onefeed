@@ -7,18 +7,15 @@ import {
   Check,
   CheckCircle2,
   Handshake,
-  House,
   Megaphone,
-  Rss,
   Users,
 } from 'lucide-react'
 import { useMemo, useState } from 'react'
 
-import { GithubIcon } from '../components/BrandIcons'
 import { InterfaceCard } from '../components/InterfaceCard'
-import { Logo } from '../components/Logo'
+import { Logo, LogoMark } from '../components/Logo'
 import { ThemeToggle } from '../components/ThemeToggle'
-import { author, repo } from '../lib/author'
+import { author } from '../lib/author'
 import { demoTabs, sampleItems, type DemoTab } from '../lib/feed'
 
 export const Route = createFileRoute('/demo')({
@@ -29,7 +26,7 @@ export const Route = createFileRoute('/demo')({
 })
 
 const navItems = [
-  { id: 'interface', label: 'Interface', icon: Rss },
+  { id: 'interface', label: 'OneFeed', icon: LogoMark },
   { id: 'saved', label: 'Saved', icon: Bookmark },
   { id: 'done', label: 'Done', icon: CheckCircle2 },
   { id: 'agents', label: 'Agents', icon: Bot },
@@ -50,8 +47,8 @@ function DemoPage() {
   const [savedIds, setSavedIds] = useState<string[]>([])
   const [showNew, setShowNew] = useState(false)
 
-  const visible = useMemo(() => {
-    const filtered = sampleItems.filter((item) => {
+  const pending = useMemo(() => {
+    return sampleItems.filter((item) => {
       const id = item.id ?? item.sourceUrl
       if (view === 'done') return doneIds.includes(id)
       if (doneIds.includes(id)) return false
@@ -59,13 +56,16 @@ function DemoPage() {
       if (tab !== 'all' && item.tab !== tab) return false
       return true
     })
+  }, [doneIds, savedIds, tab, view])
 
+  const visible = useMemo(() => {
     if (view === 'interface' && !showNew) {
-      return filtered.slice(0, 5)
+      return pending.slice(0, 5)
     }
+    return pending
+  }, [pending, showNew, view])
 
-    return filtered
-  }, [doneIds, savedIds, showNew, tab, view])
+  const hiddenCount = Math.max(0, pending.length - visible.length)
 
   const counts = useMemo(() => {
     const open = sampleItems.filter((item) => !doneIds.includes(item.id ?? item.sourceUrl))
@@ -117,48 +117,34 @@ function DemoPage() {
                 <BookOpen size={16} />
                 Docs
               </Link>
-              <Link
-                to="/"
-                className="inline-flex items-center gap-2.5 rounded-full px-3 py-[11px] text-[15px] font-medium text-ink no-underline hover:bg-wash"
-              >
-                <House size={16} />
-                Site
-              </Link>
-              <a
-                href={repo.github}
-                className="inline-flex items-center gap-2.5 rounded-full px-3 py-[11px] text-[15px] font-medium text-ink no-underline hover:bg-wash"
-                rel="noreferrer"
-                target="_blank"
-              >
-                <GithubIcon size={16} />
-                GitHub
-              </a>
-              <ThemeToggle withLabel />
             </nav>
             <p className="chip mt-5 mb-0 w-full justify-center py-2">
               Sample interface
             </p>
           </div>
-          <a
-            href={author.site}
-            className="flex items-center gap-3 rounded-[10px] px-2 py-2 no-underline hover:bg-wash"
-            rel="noreferrer"
-            target="_blank"
-          >
-            <img
-              src={author.photo}
-              alt={author.name}
-              width={40}
-              height={40}
-              className="avatar h-10 w-10 rounded-full"
-            />
-            <span className="min-w-0">
-              <span className="block truncate text-[14px] font-semibold text-ink">
-                {author.shortName}
+          <div className="flex items-center gap-1">
+            <a
+              href={author.site}
+              className="flex min-w-0 flex-1 items-center gap-3 rounded-[10px] px-2 py-2 no-underline hover:bg-wash"
+              rel="noreferrer"
+              target="_blank"
+            >
+              <img
+                src={author.photo}
+                alt={author.name}
+                width={40}
+                height={40}
+                className="avatar h-10 w-10 rounded-full"
+              />
+              <span className="min-w-0">
+                <span className="block truncate text-[14px] font-semibold text-ink">
+                  {author.shortName}
+                </span>
+                <span className="block truncate text-[12px] text-mute">{author.siteLabel}</span>
               </span>
-              <span className="block truncate text-[12px] text-mute">{author.siteLabel}</span>
-            </span>
-          </a>
+            </a>
+            <ThemeToggle />
+          </div>
         </aside>
 
         <main className="flex min-h-screen w-full max-w-[860px] flex-col border-line bg-surface pb-16 md:border-x md:pb-0">
@@ -184,7 +170,7 @@ function DemoPage() {
           </div>
 
           {view === 'interface' ? (
-            <div className="flex gap-1.5 overflow-x-auto border-b border-line px-4 py-3.5 md:flex-wrap md:px-5">
+            <div className="flex gap-1.5 overflow-x-auto border-b border-line px-3.5 py-2.5 md:flex-wrap md:px-5">
               {demoTabs.map((item) => {
                 const count =
                   item.id === 'all'
@@ -224,13 +210,13 @@ function DemoPage() {
             </div>
           )}
 
-          {view === 'interface' && !showNew && tab === 'all' ? (
+          {view === 'interface' && hiddenCount > 0 ? (
             <button
               type="button"
               onClick={() => setShowNew(true)}
-              className="border-0 border-b border-line bg-surface py-3 text-[13px] font-semibold text-leaf"
+              className="border-0 border-b border-line bg-surface py-2.5 text-[13px] font-semibold text-leaf"
             >
-              Show new items
+              Show {hiddenCount} new
             </button>
           ) : null}
 
@@ -264,7 +250,7 @@ function DemoPage() {
                 {view === 'saved'
                   ? 'Save a card from the interface to keep it here.'
                   : view === 'done'
-                    ? 'Mark a card done and it will land here.'
+                    ? 'Finish or skip a card and it will land here.'
                     : 'No cards in this tab.'}
               </p>
             </div>
@@ -282,6 +268,11 @@ function DemoPage() {
                         current.includes(id)
                           ? current.filter((value) => value !== id)
                           : [...current, id],
+                      )
+                    }
+                    onSkip={() =>
+                      setDoneIds((current) =>
+                        current.includes(id) ? current : [...current, id],
                       )
                     }
                     onDone={() =>

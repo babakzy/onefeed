@@ -7,6 +7,7 @@ export function cx(...parts: Array<string | false | null | undefined>) {
 export function Button({
   variant = 'primary',
   className,
+  type = 'button',
   children,
   ...props
 }: ButtonHTMLAttributes<HTMLButtonElement> & {
@@ -14,6 +15,7 @@ export function Button({
 }) {
   return (
     <button
+      type={type}
       className={cx('btn', `btn-${variant}`, className)}
       {...props}
     >
@@ -142,6 +144,30 @@ export function IconButton({
       data-active={active ? 'true' : undefined}
     >
       {children}
+    </button>
+  )
+}
+
+export function BarButton({
+  label,
+  active,
+  onClick,
+  children,
+}: {
+  label: string
+  active?: boolean
+  onClick?: () => void
+  children: ReactNode
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="bar-btn"
+      data-active={active ? 'true' : undefined}
+    >
+      {children}
+      <span>{label}</span>
     </button>
   )
 }

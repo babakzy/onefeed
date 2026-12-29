@@ -9,33 +9,32 @@ The UI uses `kind` to know which controls to show. `action` is the label on the 
 ## Card layout
 
 ```
-[favicon] Source · Action
-structured sentence, with people and companies inline
+[favicon] Action, then the structured sentence, with people and companies inline     Open
 content, if present
+media preview, if present
 controls for this kind of task
+time · agent                                                         Save · Skip
 ```
+
+The action is the first word of the heading, then the sentence. Open sits at the top right. Kind controls sit under the body. Save and Skip stay in the same place on every card.
 
 Examples the UI can draw from JSON:
 
 ```
-[didon icon] Didon · Review
-[Didon logo] Didon needs a review of the work journal onboarding
+[didon icon] Review [Didon logo] Didon needs a review of the work journal onboarding
 ```
 
 ```
-[babakzy.com icon] babakzy.com · Read
-[avatar] Babak Sadeghzadeh asked for notes on the OneFeed card format
+[babakzy.com icon] Read [avatar] Babak Sadeghzadeh asked for notes on the OneFeed card format
 The sample interface should read one JSON file. The cards should show a person, a company, and the sentence in that order.
 ```
 
 ```
-[babakzy.com icon] babakzy.com · Connect
-[avatar] Babak Sadeghzadeh at [Didon logo] Didon shared a build update for the time tracker
+[babakzy.com icon] Connect [avatar] Babak Sadeghzadeh at [Didon logo] Didon shared a build update for the time tracker
 ```
 
 ```
-[linkvoices icon] LinkVoices · Reply
-[LinkVoices logo] LinkVoices's [avatar] Babak Sadeghzadeh asked whether the invoice copy is ready
+[linkvoices icon] Reply [LinkVoices logo] LinkVoices's [avatar] Babak Sadeghzadeh asked whether the invoice copy is ready
 ```
 
 The last example is the same facts in a different order. The backend chooses the order. The UI only renders the parts.
@@ -93,11 +92,13 @@ Sample JSON used only to draw cards may omit `kind`. The UI then treats the card
 
 | `kind` | Human does | UI shows |
 | --- | --- | --- |
-| `open` | Handle it at the source | Open |
-| `reply` | Write or edit a reply | Text box, and `draft` if present |
-| `approve` | Accept or reject a draft | Approve and reject |
-| `choose` | Pick one prepared option | Choice buttons from `choices` |
-| `confirm` | Mark the work done | Done |
+| `open` | Handle it at the source | Read or watch layout. A media preview when the item has image or video. |
+| `reply` | Write or edit a reply | Editable text box prefilled with `draft`, and Send |
+| `approve` | Accept or reject a draft | Draft preview, Approve, and Reject |
+| `choose` | Pick one prepared option | Choice buttons from `choices` (`id`, `label`) |
+| `confirm` | Mark the work done | Confirm |
+
+Every card also shows Open at the top right, and Save and Skip in the same place at the bottom.
 
 `action` stays free text for display. `kind` is the closed set the UI knows how to act on.
 
@@ -300,7 +301,12 @@ Skip is also a decision: `{ "skipped": true }`. Save is local. It does not go to
 
 - One column of cards. Each card is a task that still needs a human.
 - New tasks wait behind a "Show N new" button. Cards on screen stay put.
-- Save, open, skip, and the controls for that `kind` are available.
+- Open stays at the top right of every card. Save and Skip stay in the same place at the bottom. The controls for that `kind` sit above Save and Skip.
+- `open` cards use a read or watch layout. When the item includes media, the UI shows a preview card with the image or video still, not a labelled placeholder.
+- `reply` cards prefill the box with `draft` when it is present. Send records the reply.
+- `approve` cards show the `draft` as a preview. Approve and Reject both finish the card.
+- `choose` cards show one button per `choices` entry.
+- `confirm` cards show a primary Confirm button.
 - A decision goes back to the agent that sent the task.
 - A draft stays on the card until the user confirms it.
 - When nothing is left to act on, say so.
