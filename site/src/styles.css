@@ -3,51 +3,53 @@
 /* Theme tokens. Add a block with these variables to create a custom theme. */
 :root {
   color-scheme: light;
-  --paper: #f7f8f6;
+  --paper: #f5f7f5;
   --surface: #ffffff;
-  --ink: #101612;
-  --ink-soft: #122018;
-  --mute: #5b6660;
-  --faint: #67726c;
-  --line: #e3e8e4;
-  --wash: #eef2ef;
-  --leaf: #1b6b4c;
-  --leaf-hover: #15573d;
-  --leaf-soft: #dceae3;
+  --ink: #07110c;
+  --heading: #04140c;
+  --ink-soft: #102018;
+  --mute: #4d5a53;
+  --faint: #5c6a63;
+  --line: #dce3de;
+  --wash: #e8eee9;
+  --leaf: #0b7834;
+  --leaf-hover: #09682c;
+  --leaf-soft: #d4f0de;
   --on-leaf: #ffffff;
-  --strong: #122018;
-  --strong-hover: #0c1611;
+  --strong: #0b1611;
+  --strong-hover: #07110c;
   --on-strong: #ffffff;
   --on-ink: #ffffff;
   --warm: #f3edd4;
   --highlight: #f3e38a;
-  --dash: #aeb8b2;
+  --dash: #b7c2bb;
   --mark-bg: #ffffff;
-  --card-shadow: 0 1px 2px rgb(16 22 18 / 0.04), 0 8px 24px rgb(16 22 18 / 0.04);
-  --ring-shadow: 0 0 0 1px rgb(16 22 18 / 0.08);
+  --card-shadow: 0 1px 2px rgb(7 17 12 / 0.05), 0 10px 28px rgb(7 17 12 / 0.05);
+  --ring-shadow: 0 0 0 1px rgb(7 17 12 / 0.08);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #0d1411;
-  --surface: #131c17;
-  --ink: #edf4f0;
-  --ink-soft: #c8d8d0;
-  --mute: #9fb0a7;
-  --faint: #84958c;
-  --line: #27342d;
-  --wash: #1a251f;
-  --leaf: #6fd39d;
-  --leaf-hover: #88dfb0;
-  --leaf-soft: #1b3a2b;
-  --on-leaf: #06150d;
-  --strong: #22352a;
-  --strong-hover: #2c4436;
-  --on-strong: #f3f8f5;
-  --on-ink: #0c130f;
+  --paper: #0b1210;
+  --surface: #121a16;
+  --ink: #f3faf6;
+  --heading: #f7fcf9;
+  --ink-soft: #d0ddd6;
+  --mute: #a8b8b0;
+  --faint: #8b9c94;
+  --line: #2a3831;
+  --wash: #1a2620;
+  --leaf: #2ee07a;
+  --leaf-hover: #4ae88c;
+  --leaf-soft: #163826;
+  --on-leaf: #04150b;
+  --strong: #1a2a22;
+  --strong-hover: #22352b;
+  --on-strong: #f6fbf8;
+  --on-ink: #0b1210;
   --warm: #3a3320;
   --highlight: #6b571c;
-  --dash: #56645c;
+  --dash: #5d6d65;
   --mark-bg: #e9f1ec;
   --card-shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 8px 24px rgb(0 0 0 / 0.25);
   --ring-shadow: 0 0 0 1px rgb(243 248 245 / 0.12);
@@ -59,6 +61,7 @@
   --color-paper: var(--paper);
   --color-surface: var(--surface);
   --color-ink: var(--ink);
+  --color-heading: var(--heading);
   --color-ink-soft: var(--ink-soft);
   --color-mute: var(--mute);
   --color-faint: var(--faint);
@@ -104,6 +107,12 @@
 
   a {
     color: inherit;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--heading);
   }
 
   button,
@@ -318,45 +327,29 @@
   }
 
   .bento-people,
-  .bento-loop {
+  .bento-read {
     grid-column: 1 / -1;
   }
-}
-
-.bento-news {
-  background: var(--color-strong) !important;
-  border-color: transparent !important;
-  box-shadow: none !important;
-  color: var(--color-on-strong);
 }
 
 @media (min-width: 1024px) {
   .algorithm-bento {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     grid-template-areas:
-      "people people people people people people people news news news news news"
-      "social social social social social social social drafts drafts drafts drafts drafts"
-      "comment comment comment comment comment comment loop loop loop loop loop loop";
+      "people people people people people people people drafts drafts drafts drafts drafts"
+      "read read read read read read read loop loop loop loop loop";
   }
 
   .bento-people {
     grid-area: people;
   }
 
-  .bento-news {
-    grid-area: news;
-  }
-
-  .bento-social {
-    grid-area: social;
-  }
-
   .bento-drafts {
     grid-area: drafts;
   }
 
-  .bento-comments {
-    grid-area: comment;
+  .bento-read {
+    grid-area: read;
   }
 
   .bento-loop {

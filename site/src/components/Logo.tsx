@@ -10,7 +10,7 @@ export function Logo({ to = '/' }: { to?: '/' | '/demo' }) {
         <span className="h-2.5 w-2.5 rounded-full border-[2.4px] border-on-leaf" />
       </span>
       <span className="text-[17px] leading-[22px] font-bold tracking-[-0.03em] text-ink">
-        onefeed
+        OneFeed
       </span>
     </Link>
   )
